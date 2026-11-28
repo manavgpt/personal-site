@@ -211,42 +211,40 @@ export const BOOKS = [
             'Craft lives in the parts users rarely inspect—treating the back of the fence with the same care as the front.',
         ],
         quote: 'Design is not just what it looks like and feels like. Design is how it works.',
-        coverHtml: `
-            <div class="w-full h-full flex flex-col justify-between p-4 select-none relative overflow-hidden"
-                 style="background: radial-gradient(circle at 52% 44%, #f4f4f5 0%, #d4d4d8 52%, #a1a1aa 100%); color: #09090b;">
-                <div class="relative z-10 text-center pt-0.5">
-                    <div class="text-[17px] font-bold tracking-tight leading-none" style="font-family: Inter, sans-serif;">
+       coverHtml: `
+            <div class="w-full h-full select-none relative overflow-hidden"
+                style="background: #fff;">
+
+                <!-- Actual cover artwork -->
+                <img
+                    src="./images/steve-jobs-cover.svg"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    draggable="false"
+                    alt=""
+                />
+
+                <!-- Cover typography -->
+                <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">
+
+                    <div
+                        class="text-[15px] font-bold tracking-tight leading-none"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #050505;
+                        ">
                         Steve Jobs
                     </div>
-                    <div class="text-[8.5px] font-medium tracking-wide opacity-65 mt-1">
+
+                    <div
+                        class="text-[7px] font-mono uppercase tracking-[0.18em] text-[#9ca3af] mt-1"
+                        style="
+                            font-family: Inter, sans-serif;
+                        ">
                         by Walter Isaacson
                     </div>
+
                 </div>
-                <!-- Minimalist High-Contrast Editorial Portrait Silhouette -->
-                <div class="relative z-10 flex-1 flex items-end justify-center overflow-hidden">
-                    <svg viewBox="0 0 160 190" class="w-[144px] h-auto" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="sjShade" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#27272a" />
-                                <stop offset="100%" stop-color="#09090b" />
-                            </linearGradient>
-                        </defs>
-                        <!-- Turtleneck Shoulders -->
-                        <path d="M12 190 C18 148, 42 138, 60 134 L100 134 C118 138, 142 148, 148 190 Z" fill="#09090b" />
-                        <rect x="61" y="122" width="38" height="20" rx="4" fill="#18181b" />
-                        <!-- Stylized Head & Shadow Plane -->
-                        <ellipse cx="80" cy="76" rx="34" ry="44" fill="#e4e4e7" stroke="#27272a" stroke-width="1.2" />
-                        <path d="M80 32 C102 32, 114 52, 114 76 C114 100, 100 120, 80 120 C88 106, 90 54, 80 32 Z" fill="rgba(24,24,27,0.18)" />
-                        <!-- Iconic Round Wireframe Glasses -->
-                        <circle cx="65" cy="72" r="11.5" fill="rgba(255,255,255,0.35)" stroke="#18181b" stroke-width="1.8" />
-                        <circle cx="95" cy="72" r="11.5" fill="rgba(255,255,255,0.22)" stroke="#18181b" stroke-width="1.8" />
-                        <line x1="76.5" y1="72" x2="83.5" y2="72" stroke="#18181b" stroke-width="1.6" />
-                        <!-- Subtle Stubble & Chin Contour -->
-                        <path d="M53 88 C55 110, 68 121, 80 121 C92 121, 105 110, 107 88 C100 104, 60 104, 53 88 Z" fill="rgba(24,24,27,0.28)" />
-                        <!-- Contemplative Hand Silhouette -->
-                        <path d="M68 136 L74 110 C75 107, 81 107, 81 112 L79 138 Z" fill="#3f3f46" opacity="0.7" />
-                    </svg>
-                </div>
+
             </div>
         `,
     },
@@ -314,10 +312,10 @@ export const BOOKS = [
         category: 'Philosophy · Literature',
         year: '1922',
         coverImg: null,
-        spineBg: '#283044',
-        spineInk: '#f4f4f5',
-        capBg: '#f4f1ea',
-        capInk: '#1e2436',
+        spineBg: '#f8f3d8',
+        spineInk: '#111',
+        capBg: '#111',
+        capInk: '#f8f3d8',
         backBg: '#1b2130',
         takeaways: [
             'Wisdom cannot be transferred solely through doctrine; it has to be forged through direct iteration and lived experience.',
@@ -326,37 +324,59 @@ export const BOOKS = [
         ],
         quote: 'Wisdom is not communicable. The wisdom which a wise man tries to communicate always sounds foolish.',
         coverHtml: `
-            <div class="w-full h-full flex flex-col justify-between p-4 select-none relative overflow-hidden"
-                 style="background: linear-gradient(180deg, #1e2436 0%, #2d3654 48%, #3c3a5c 76%, #1f2438 100%); color: #f8f5ee;">
-                <!-- Framed Literary Border -->
-                <div class="absolute inset-2.5 border border-[#e5c88a]/30 pointer-events-none"></div>
-                <div class="relative z-10 text-center pt-1.5">
-                    <div class="text-[6.5px] font-mono uppercase tracking-[0.2em] text-[#e5c88a]/80">
-                        Classic Edition
-                    </div>
-                    <div class="text-[9.5px] tracking-[0.18em] uppercase mt-2 text-[#f8f5ee]/85">
-                        Hermann Hesse
-                    </div>
-                    <div class="text-[13px] tracking-[0.09em] uppercase font-semibold mt-1 text-[#f3dfb0]" style="font-family: Georgia, serif;">
+            <div class="w-full h-full select-none relative overflow-hidden"
+                style="background: #f8f3d8;">
+                <!-- Actual artwork -->
+                <img
+                    src="./images/siddhartha-cover.svg"
+                    class="absolute inset-0 w-full h-full object-fill"
+                    draggable="false"
+                    alt=""
+                />
+                <!-- Title -->
+                <div
+                    class="absolute inset-x-0 top-[13%] z-10 text-center px-2">
+                    <div
+                        class="text-[16px] font-medium leading-none tracking-[0.01em]"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #fff9dc;
+                            text-shadow: 0 1px 3px rgba(0,0,0,0.08);
+                        ">
                         Siddhartha
                     </div>
+
                 </div>
-                <!-- Serene Dusk Sun & Concentric River Horizon -->
-                <div class="relative z-10 flex-1 flex items-center justify-center">
-                    <svg viewBox="0 0 150 130" class="w-[132px] h-auto" aria-hidden="true">
-                        <circle cx="75" cy="58" r="24" fill="#e5c88a" opacity="0.22" />
-                        <circle cx="75" cy="58" r="14" fill="#f3dfb0" opacity="0.72" />
-                        <g fill="none" stroke="#e5c88a" stroke-width="1" opacity="0.45">
-                            <path d="M16 84 Q45 76 75 84 T134 84" />
-                            <path d="M22 94 Q48 87 75 94 T128 94" />
-                            <path d="M32 104 Q53 98 75 104 T118 104" />
-                            <path d="M46 114 Q60 110 75 114 T104 114" />
-                        </g>
-                    </svg>
+                <!-- Author -->
+                <div
+                    class="absolute inset-x-0 top-[70%] z-10 text-center px-2">
+                    <div
+                        class="text-[13px] font-medium leading-[1.05] tracking-[0.08em]"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #3da89a;
+                        ">
+                        HERMANN
+                    </div>
+                    <div
+                        class="text-[13px] font-medium leading-[1.05] tracking-[0.08em] mt-0.5"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #3da89a;
+                        ">
+                        HESSE
+                    </div>
                 </div>
-                <div class="relative z-10 text-center pb-1">
-                    <div class="text-[7px] font-mono tracking-[0.16em] uppercase text-[#e5c88a]/65">
-                        An Indian Poem
+                <!-- Nobel Prize Winner -->
+                <div
+                    class="absolute inset-x-0 bottom-[5.5%] z-10 text-center">
+                    <div
+                        class="text-[5.5px] font-medium tracking-[0.22em]"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #111;
+                        ">
+                        NOBEL PRIZE WINNER
                     </div>
                 </div>
             </div>
@@ -370,10 +390,10 @@ export const BOOKS = [
         category: 'Classic · Dystopian Fiction',
         year: '1949',
         coverImg: null,
-        spineBg: '#111113',
-        spineInk: '#f4f4f5',
-        capBg: '#f4f4f5',
-        capInk: '#111113',
+        spineBg: '#e4dcd3',
+        spineInk: '#201d1e',
+        capBg: '#201d1e',
+        capInk: '#e4dcd3',
         backBg: '#09090b',
         takeaways: [
             'Control over language directly constrains the space of thoughts a society—or an engineering org—can express.',
@@ -382,31 +402,34 @@ export const BOOKS = [
         ],
         quote: 'Who controls the past controls the future. Who controls the present controls the past.',
         coverHtml: `
-            <div class="w-full h-full flex flex-col justify-between p-4 select-none relative overflow-hidden"
-                 style="background: radial-gradient(circle at 50% 48%, #27272a 0%, #111113 62%, #09090b 100%); color: #fafafa;">
-                <!-- Brutalist Surveillance Aperture Rings -->
-                <svg viewBox="0 0 180 260" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-                    <circle cx="90" cy="136" r="66" fill="none" stroke="rgba(220,38,38,0.28)" stroke-width="1" />
-                    <circle cx="90" cy="136" r="48" fill="none" stroke="rgba(220,38,38,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
-                    <circle cx="90" cy="136" r="24" fill="rgba(220,38,38,0.16)" stroke="rgba(239,68,68,0.65)" stroke-width="1.2" />
-                    <circle cx="90" cy="136" r="6" fill="#dc2626" opacity="0.85" />
-                </svg>
-                <div class="relative z-10 text-center pt-1">
-                    <div class="text-[11px] font-semibold tracking-wide text-[#e4e4e7]">
-                        George Orwell
+            <div class="w-full h-full select-none relative overflow-hidden"
+                style="background: #e4dcd3;">
+                <!-- Actual cover artwork -->
+                <img
+                    src="./images/1984-cover.svg"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    draggable="false"
+                    alt=""
+                />
+                <!-- Cover typography -->
+                <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">
+                    <div
+                        class="text-[15px] font-bold tracking-tight leading-none"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #201d1e;
+                        ">
+                        1984
                     </div>
-                </div>
-                <div class="relative z-10 text-center my-auto px-1">
-                    <div class="text-[20px] font-bold tracking-tight leading-[1.08] text-white">
-                        Nineteen<br/>Eighty-Four
+                    <div
+                        class="text-[7px] font-mono uppercase tracking-[0.18em] mt-1"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #201d1e;
+                        ">
+                        by George Orwell
                     </div>
-                    <div class="mt-2 inline-block px-2 py-0.5 bg-[#dc2626] text-[7.5px] font-mono uppercase tracking-[0.16em] text-white">
-                        Annotated Edition
-                    </div>
-                </div>
-                <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-2 text-[7px] font-mono uppercase tracking-[0.14em] text-[#a1a1aa]">
-                    <span>Modern Classics</span>
-                    <span class="text-[#ef4444]">1949</span>
+
                 </div>
             </div>
         `,
@@ -508,6 +531,91 @@ export const BOOKS = [
                         Mind · Spirit · Body
                     </div>
                 </div>
+            </div>
+        `,
+    },
+    {
+        id: 'elon-musk',
+        num: '07',
+        title: 'Elon Musk',
+        author: 'Walter Isaacson',
+        category: 'Biography · First Principles',
+        year: '2023',
+        coverImg: null,
+        spineBg: '#27272a',
+        spineInk: '#f4f4f5',
+        capBg: '#ea580c',
+        capInk: '#fafafa',
+        backBg: '#18181b',
+        takeaways: [
+            'Question every requirement—especially ones from smart people—and delete parts or processes before trying to optimize them.',
+            'Tight hardware-software feedback loops and vertical integration compress iteration cycles from years into weeks.',
+            'Extreme urgency and tolerance for visible failure uncover real physical bottlenecks faster than theoretical planning.',
+        ],
+        quote: 'The only rules are the ones dictated by the laws of physics. Everything else is a recommendation.',
+        coverHtml: `
+            <div class="w-full h-full select-none relative overflow-hidden"
+                style="background: #05070d;">
+
+                <!-- Actual cover artwork -->
+                <img
+                    src="./images/elon-musk-cover.svg"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    draggable="false"
+                    alt=""
+                />
+
+                <!-- Cover typography -->
+                <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">
+
+                    <div
+                        class="text-[15px] font-bold tracking-tight leading-none text-white"
+                        style="
+                            font-family: Inter, sans-serif;
+                            text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+                        ">
+                        Elon Musk
+                    </div>
+
+                    <div
+                        class="text-[7px] font-mono uppercase tracking-[0.18em] text-white/80 mt-1"
+                        style="
+                            text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+                        ">
+                        by Walter Isaacson
+                    </div>
+
+                </div>
+
+                <!-- Bestseller badge -->
+                <div
+                    class="absolute z-10 left-[7%] bottom-[6.5%] w-[23%] aspect-square
+                        rounded-full flex flex-col items-center justify-center text-center"
+                    style="
+                        border: 1px solid rgba(255,255,255,0.65);
+                        color: white;
+                        font-family: Inter, sans-serif;
+                        text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+                    ">
+
+                    <div class="text-[6px] font-bold leading-tight">
+                        #1
+                    </div>
+
+                    <div class="text-[5.8px] font-bold italic leading-tight mt-0.5">
+                        New York
+                    </div>
+
+                    <div class="text-[5.8px] font-bold italic leading-tight">
+                        Times
+                    </div>
+
+                    <div class="text-[5.8px] font-bold leading-tight">
+                        Bestseller
+                    </div>
+
+                </div>
+
             </div>
         `,
     },
