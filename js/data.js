@@ -150,7 +150,6 @@ export const STACK = [
     { name: 'Gemini / OpenAI', category: 'AI & Infra', slug: 'googlegemini', glow: 'rgba(142, 117, 178, 0.6)' },
     { name: 'Linux / eBPF', category: 'AI & Infra', slug: 'linux', boostLight: true, glow: 'rgba(252, 198, 36, 0.6)' },
 ];
-
 export const NOTES = [
     {
         id: 'raft-lessons',
@@ -189,7 +188,6 @@ export const NOTES = [
         code: `// Full-jitter exponential backoff\nconst maxDelay = Math.min(CAP_MS, BASE_MS * 2 ** attempt);\nconst sleepMs = Math.floor(Math.random() * maxDelay);`,
     },
 ];
-
 /* Interactive 3D Bookshelf Data (Set coverImg to a local path anytime) */
 export const BOOKS = [
     {
@@ -211,13 +209,13 @@ export const BOOKS = [
             'Craft lives in the parts users rarely inspect—treating the back of the fence with the same care as the front.',
         ],
         quote: 'Design is not just what it looks like and feels like. Design is how it works.',
-       coverHtml: `
+        coverHtml: `
             <div class="w-full h-full select-none relative overflow-hidden"
                 style="background: #fff;">
 
                 <!-- Actual cover artwork -->
                 <img
-                    src="./images/steve-jobs-cover.svg"
+                    src="./images/steve-jobs-cover.webp"
                     class="absolute inset-0 w-full h-full object-cover"
                     draggable="false"
                     alt=""
@@ -305,138 +303,8 @@ export const BOOKS = [
         `,
     },
     {
-        id: 'siddhartha',
-        num: '03',
-        title: 'Siddhartha',
-        author: 'Hermann Hesse',
-        category: 'Philosophy · Literature',
-        year: '1922',
-        coverImg: null,
-        spineBg: '#f8f3d8',
-        spineInk: '#111',
-        capBg: '#111',
-        capInk: '#f8f3d8',
-        backBg: '#1b2130',
-        takeaways: [
-            'Wisdom cannot be transferred solely through doctrine; it has to be forged through direct iteration and lived experience.',
-            'Detachment from noise—listening like the river—clarifies what actually matters in both craft and life.',
-            'Seeking too obsessively blinds you to what is already present; clarity arrives when you observe without forcing.',
-        ],
-        quote: 'Wisdom is not communicable. The wisdom which a wise man tries to communicate always sounds foolish.',
-        coverHtml: `
-            <div class="w-full h-full select-none relative overflow-hidden"
-                style="background: #f8f3d8;">
-                <!-- Actual artwork -->
-                <img
-                    src="./images/siddhartha-cover.svg"
-                    class="absolute inset-0 w-full h-full object-fill"
-                    draggable="false"
-                    alt=""
-                />
-                <!-- Title -->
-                <div
-                    class="absolute inset-x-0 top-[13%] z-10 text-center px-2">
-                    <div
-                        class="text-[16px] font-medium leading-none tracking-[0.01em]"
-                        style="
-                            font-family: Inter, sans-serif;
-                            color: #fff9dc;
-                            text-shadow: 0 1px 3px rgba(0,0,0,0.08);
-                        ">
-                        Siddhartha
-                    </div>
-
-                </div>
-                <!-- Author -->
-                <div
-                    class="absolute inset-x-0 top-[70%] z-10 text-center px-2">
-                    <div
-                        class="text-[13px] font-medium leading-[1.05] tracking-[0.08em]"
-                        style="
-                            font-family: Inter, sans-serif;
-                            color: #3da89a;
-                        ">
-                        HERMANN
-                    </div>
-                    <div
-                        class="text-[13px] font-medium leading-[1.05] tracking-[0.08em] mt-0.5"
-                        style="
-                            font-family: Inter, sans-serif;
-                            color: #3da89a;
-                        ">
-                        HESSE
-                    </div>
-                </div>
-                <!-- Nobel Prize Winner -->
-                <div
-                    class="absolute inset-x-0 bottom-[5.5%] z-10 text-center">
-                    <div
-                        class="text-[5.5px] font-medium tracking-[0.22em]"
-                        style="
-                            font-family: Inter, sans-serif;
-                            color: #111;
-                        ">
-                        NOBEL PRIZE WINNER
-                    </div>
-                </div>
-            </div>
-        `,
-    },
-    {
-        id: '1984',
-        num: '04',
-        title: 'Nineteen Eighty-Four',
-        author: 'George Orwell',
-        category: 'Classic · Dystopian Fiction',
-        year: '1949',
-        coverImg: null,
-        spineBg: '#e4dcd3',
-        spineInk: '#201d1e',
-        capBg: '#201d1e',
-        capInk: '#e4dcd3',
-        backBg: '#09090b',
-        takeaways: [
-            'Control over language directly constrains the space of thoughts a society—or an engineering org—can express.',
-            'Centralized, unaccountable information systems inevitably optimize for narrative preservation over ground truth.',
-            'Privacy and verifiable records are foundational infrastructure for independent thought.',
-        ],
-        quote: 'Who controls the past controls the future. Who controls the present controls the past.',
-        coverHtml: `
-            <div class="w-full h-full select-none relative overflow-hidden"
-                style="background: #e4dcd3;">
-                <!-- Actual cover artwork -->
-                <img
-                    src="./images/1984-cover.svg"
-                    class="absolute inset-0 w-full h-full object-cover"
-                    draggable="false"
-                    alt=""
-                />
-                <!-- Cover typography -->
-                <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">
-                    <div
-                        class="text-[15px] font-bold tracking-tight leading-none"
-                        style="
-                            font-family: Inter, sans-serif;
-                            color: #201d1e;
-                        ">
-                        1984
-                    </div>
-                    <div
-                        class="text-[7px] font-mono uppercase tracking-[0.18em] mt-1"
-                        style="
-                            font-family: Inter, sans-serif;
-                            color: #201d1e;
-                        ">
-                        by George Orwell
-                    </div>
-
-                </div>
-            </div>
-        `,
-    },
-    {
         id: 'zero-to-one',
-        num: '05',
+        num: '03',
         title: 'Zero to One',
         author: 'Peter Thiel',
         category: 'Startups · Contrarian Strategy',
@@ -483,8 +351,81 @@ export const BOOKS = [
         `,
     },
     {
+        id: 'siddhartha',
+        num: '04',
+        title: 'Siddhartha',
+        author: 'Hermann Hesse',
+        category: 'Philosophy · Literature',
+        year: '1922',
+        coverImg: null,
+        spineBg: '#f8f3d8',
+        spineInk: '#111',
+        capBg: '#111',
+        capInk: '#f8f3d8',
+        backBg: '#1b2130',
+        takeaways: [
+            'Wisdom cannot be transferred solely through doctrine; it has to be forged through direct iteration and lived experience.',
+            'Detachment from noise—listening like the river—clarifies what actually matters in both craft and life.',
+            'Seeking too obsessively blinds you to what is already present; clarity arrives when you observe without forcing.',
+        ],
+        quote: 'Wisdom is not communicable. The wisdom which a wise man tries to communicate always sounds foolish.',
+        coverHtml: `
+            <div class="w-full h-full select-none relative overflow-hidden"
+                style="background: #f8f3d8;">
+                <!-- Actual artwork -->
+                <img
+                    src="./images/siddhartha-cover.webp"
+                    class="absolute inset-0 w-full h-full object-fill"
+                    draggable="false"
+                    alt=""
+                />
+                <!-- Title -->
+                <div
+                    class="absolute inset-x-0 top-[13%] z-10 text-center px-2">
+                    <div class="text-[16px] font-medium leading-none tracking-[0.01em]"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #fff9dc;
+                            text-shadow: 0 1px 3px rgba(0,0,0,0.08);
+                        ">
+                        Siddhartha
+                    </div>
+                </div>
+                <!-- Author -->
+                <div
+                    class="absolute inset-x-0 top-[70%] z-10 text-center px-2">
+                    <div class="text-[13px] font-medium leading-[1.05] tracking-[0.08em]"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #3da89a;
+                        ">
+                        HERMANN
+                    </div>
+                    <div class="text-[13px] font-medium leading-[1.05] tracking-[0.08em] mt-0.5"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #3da89a;
+                        ">
+                        HESSE
+                    </div>
+                </div>
+                <!-- Nobel Prize Winner -->
+                <div class="absolute inset-x-0 bottom-[5.5%] z-10 text-center">
+                    <div
+                        class="text-[5.5px] font-medium tracking-[0.22em]"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #111;
+                        ">
+                        NOBEL PRIZE WINNER
+                    </div>
+                </div>
+            </div>
+        `,
+    },
+    {
         id: 'stillness-is-the-key',
-        num: '06',
+        num: '05',
         title: 'Stillness Is the Key',
         author: 'Ryan Holiday',
         category: 'Philosophy · Stoicism',
@@ -535,6 +476,54 @@ export const BOOKS = [
         `,
     },
     {
+        id: '1984',
+        num: '06',
+        title: 'Nineteen Eighty-Four',
+        author: 'George Orwell',
+        category: 'Classic · Dystopian Fiction',
+        year: '1949',
+        coverImg: null,
+        spineBg: '#e4dcd3',
+        spineInk: '#201d1e',
+        capBg: '#201d1e',
+        capInk: '#e4dcd3',
+        backBg: '#09090b',
+        takeaways: [
+            'Control over language directly constrains the space of thoughts a society—or an engineering org—can express.',
+            'Centralized, unaccountable information systems inevitably optimize for narrative preservation over ground truth.',
+            'Privacy and verifiable records are foundational infrastructure for independent thought.',
+        ],
+        quote: 'Who controls the past controls the future. Who controls the present controls the past.',
+        coverHtml: `
+            <div class="w-full h-full select-none relative overflow-hidden"
+                style="background: #e4dcd3;">
+                <!-- Actual cover artwork -->
+                <img src="./images/1984-cover.webp"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    draggable="false"
+                    alt=""
+                />
+                <!-- Cover typography -->
+                <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">
+                    <div class="text-[15px] font-bold tracking-tight leading-none"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #201d1e;
+                        ">
+                        1984
+                    </div>
+                    <div class="text-[7px] font-mono uppercase tracking-[0.18em] mt-1"
+                        style="
+                            font-family: Inter, sans-serif;
+                            color: #201d1e;
+                        ">
+                        by George Orwell
+                    </div>
+                </div>
+            </div>
+        `,
+    },
+    {
         id: 'elon-musk',
         num: '07',
         title: 'Elon Musk',
@@ -544,8 +533,8 @@ export const BOOKS = [
         coverImg: null,
         spineBg: '#27272a',
         spineInk: '#f4f4f5',
-        capBg: '#ea580c',
-        capInk: '#fafafa',
+        capBg: '#f4f1ea',
+        capInk: '#0f2922',
         backBg: '#18181b',
         takeaways: [
             'Question every requirement—especially ones from smart people—and delete parts or processes before trying to optimize them.',
@@ -556,18 +545,15 @@ export const BOOKS = [
         coverHtml: `
             <div class="w-full h-full select-none relative overflow-hidden"
                 style="background: #05070d;">
-
                 <!-- Actual cover artwork -->
                 <img
-                    src="./images/elon-musk-cover.svg"
+                    src="./images/elon-musk-cover.webp"
                     class="absolute inset-0 w-full h-full object-cover"
                     draggable="false"
                     alt=""
                 />
-
                 <!-- Cover typography -->
                 <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">
-
                     <div
                         class="text-[15px] font-bold tracking-tight leading-none text-white"
                         style="
@@ -576,7 +562,6 @@ export const BOOKS = [
                         ">
                         Elon Musk
                     </div>
-
                     <div
                         class="text-[7px] font-mono uppercase tracking-[0.18em] text-white/80 mt-1"
                         style="
@@ -584,9 +569,7 @@ export const BOOKS = [
                         ">
                         by Walter Isaacson
                     </div>
-
                 </div>
-
                 <!-- Bestseller badge -->
                 <div
                     class="absolute z-10 left-[7%] bottom-[6.5%] w-[23%] aspect-square
@@ -597,25 +580,19 @@ export const BOOKS = [
                         font-family: Inter, sans-serif;
                         text-shadow: 0 1px 4px rgba(0,0,0,0.6);
                     ">
-
                     <div class="text-[6px] font-bold leading-tight">
                         #1
                     </div>
-
                     <div class="text-[5.8px] font-bold italic leading-tight mt-0.5">
                         New York
                     </div>
-
                     <div class="text-[5.8px] font-bold italic leading-tight">
                         Times
                     </div>
-
                     <div class="text-[5.8px] font-bold leading-tight">
                         Bestseller
                     </div>
-
                 </div>
-
             </div>
         `,
     },
