@@ -1521,7 +1521,7 @@ body.is-blueprint .bp-hud {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
-    filter: grayscale(100%) opacity(0.62);
+    filter: grayscale(100%) opacity(0.62) drop-shadow(0 0 0px transparent);
     transition: filter 0.65s ease, transform 0.35s ease;
 }
 
@@ -1531,12 +1531,16 @@ body.is-blueprint .bp-hud {
     transform: scale(1.08);
 }
 
-html.dark .stack-pill:hover .stack-icon.icon-invert,
-html.dark .stack-pill.is-lit .stack-icon.icon-invert {
-    filter: invert(1) opacity(1) drop-shadow(0 0 6px var(--glow, transparent));
-    transform: scale(1.08);
+/* Dark mode pure-black logos (Rust, Next.js): keep invert(1) in BOTH states */
+html.dark .stack-icon.icon-invert {
+    filter: invert(1) grayscale(100%) opacity(0.62) drop-shadow(0 0 0px transparent);
 }
 
+html.dark .stack-pill:hover .stack-icon.icon-invert,
+html.dark .stack-pill.is-lit .stack-icon.icon-invert {
+    filter: invert(1) grayscale(0%) opacity(1) drop-shadow(0 0 6px var(--glow, transparent));
+    transform: scale(1.08);
+}
 
 @keyframes stackBlurIn {
     from {
