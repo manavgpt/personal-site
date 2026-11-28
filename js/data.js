@@ -87,7 +87,7 @@ export const PROJECTS = [
 export const EXPERIENCE = [
     {
         id: 'exp-1',
-        company: 'Linearity Cloud',
+        company: 'Boston Dynamics',
         role: 'Software Engineer, Core Systems',
         period: '2025 — Present',
         location: 'San Francisco, CA',
@@ -99,7 +99,7 @@ export const EXPERIENCE = [
     },
     {
         id: 'exp-2',
-        company: 'Verve Analytics',
+        company: 'Databricks',
         role: 'Full-Stack Engineering Intern',
         period: 'May 2024 — Aug 2024',
         location: 'Remote',

@@ -101,11 +101,11 @@ export function initResumeAndCopy() {
                 html: `
                     <div class="p-4 rounded-lg border theme-border theme-surface space-y-3 text-[13px]">
                         <div class="flex items-center justify-between flex-wrap gap-2 pb-2 border-b theme-border">
-                            <span class="font-semibold text-[var(--text)]">B.S. Computer Science (Systems Track)</span>
-                            <span class="font-mono text-[11px] text-[var(--muted)]">GPA 3.92 / 4.00</span>
+                            <span class="font-semibold text-[var(--text)]">B.Tech Computer Science (Systems Track)</span>
+                            <span class="font-mono text-[11px] text-[var(--muted)]">GPA 9.28 / 10.00</span>
                         </div>
                         <p><strong class="text-[var(--text)]">Core Focus:</strong> Distributed Systems, Backend Architecture, AI Retrieval Pipelines, Web Performance.</p>
-                        <p><strong class="text-[var(--text)]">Recent Roles:</strong> Core Systems SWE @ Linearity Cloud · Full-Stack Intern @ Verve Analytics.</p>
+                        <p><strong class="text-[var(--text)]">Recent Roles:</strong> Core Systems SWE @ Boston Dynamics · Full-Stack Intern @ Databricks.</p>
                         <p><strong class="text-[var(--text)]">Highlights:</strong> Built PulseDB (64k events/sec Go log engine) &amp; Vektor (1.4k+ star Rust semantic code search).</p>
                     </div>
                     <div class="flex items-center justify-end gap-3 pt-2">
