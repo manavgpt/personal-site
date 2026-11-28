@@ -259,38 +259,83 @@ export const playStarshipTakeoffAudio = (function () {
 
 
 /* Subtle Dual-Tone Theme Switch Sound (Web Audio API) */
+/* Tactile Mechanical Switch ON (Light) / OFF (Dark) Sound */
+/* Realistic 3-Stage Mechanical Wall/Rocker Switch (Light = ON, Dark = OFF) */
+/* Realistic 3-Stage Mechanical Wall/Rocker Switch (Light = ON, Dark = OFF) */
+/* Dry Plastic Toggle Switch (Matched to Buttons Switches 235: Light = ON, Dark = OFF) */
+/* Dry Plastic Toggle Switch (Matched to Buttons Switches 235: Light = ON, Dark = OFF) */
+/* Real Sample Mechanical Switch (audio/light-on.mp3 & audio/light-off.mp3) */
 export const playThemeSwitchSound = (function () {
     let ctx = null;
-    return function (toDark) {
-        try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            if (!ctx) ctx = new AudioCtx();
-            if (ctx.state === 'suspended') ctx.resume().catch(() => { });
+    const buffers = { on: null, off: null };
+    let loadPromise = null;
 
-            const now = ctx.currentTime;
-            const master = ctx.createGain();
-            master.gain.setValueAtTime(0.11, now);
-            master.connect(ctx.destination);
+    function getCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => { });
+        }
+        return ctx;
+    }
 
-            // Gentle two-note harmonic (descending for night, ascending for day)
-            const notes = toDark ? [523.25, 349.23] : [392.0, 587.33];
-            notes.forEach((freq, i) => {
-                const start = now + i * 0.055;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, start);
-
-                gain.gain.setValueAtTime(0.0001, start);
-                gain.gain.linearRampToValueAtTime(i === 0 ? 0.55 : 0.4, start + 0.014);
-                gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
-
-                osc.connect(gain);
-                gain.connect(master);
-                osc.start(start);
-                osc.stop(start + 0.26);
+    function loadSamples(audioCtx) {
+        if (loadPromise) return loadPromise;
+        loadPromise = Promise.all([
+            fetch('./audio/light-on.mp3').then((r) => r.arrayBuffer()),
+            fetch('./audio/light-off.mp3').then((r) => r.arrayBuffer()),
+        ])
+            .then(([onBuf, offBuf]) =>
+                Promise.all([
+                    audioCtx.decodeAudioData(onBuf),
+                    audioCtx.decodeAudioData(offBuf),
+                ])
+            )
+            .then(([onDecoded, offDecoded]) => {
+                buffers.on = onDecoded;
+                buffers.off = offDecoded;
+            })
+            .catch(() => {
+                loadPromise = null;
             });
+        return loadPromise;
+    }
+
+    function playBuffer(audioCtx, buffer) {
+        if (!buffer) return;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.7;
+
+        src.connect(gain).connect(audioCtx.destination);
+        src.start(0);
+    }
+
+    // Preload on first interaction so theme clicks are 0ms latency
+    function preload() {
+        const audioCtx = getCtx();
+        if (audioCtx) loadSamples(audioCtx);
+        window.removeEventListener('pointerdown', preload);
+        window.removeEventListener('keydown', preload);
+    }
+    window.addEventListener('pointerdown', preload, { passive: true });
+    window.addEventListener('keydown', preload, { passive: true });
+
+    return function triggerSwitchSound(isDark) {
+        try {
+            const audioCtx = getCtx();
+            if (!audioCtx) return;
+
+            const key = isDark ? 'off' : 'on';
+            if (buffers[key]) {
+                playBuffer(audioCtx, buffers[key]);
+            } else {
+                // If theme toggle is the user's very first click, play as soon as decoded
+                loadSamples(audioCtx).then(() => playBuffer(audioCtx, buffers[key]));
+            }
         } catch (_) {
             // Fail silently in restricted audio environments
         }
