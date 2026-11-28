@@ -6,7 +6,7 @@ import { onThemeChange } from '../theme.js';
  *     - ResizeObserver-locked native Retina rendering (zero stretch)
  *     - Seamless 110px top fade into var(--bg)
  *     - Highway 4 grounded cleanly along the bottom edge
- *     - Silent 4-Second Raptor Static Fire Ignition on Pad Click
+ *     - Mechazilla Mid-Air Catch of Starship 14 + 3-Raptor Methalox Burn
  * ------------------------------------------------------------------- */
 export function initStarbaseFooter() {
     const footerEl = document.getElementById('footer');
@@ -26,11 +26,20 @@ export function initStarbaseFooter() {
     let lastTime = performance.now();
     let startTime = lastTime;
 
-    // 4-second Raptor Static Fire state (silent, no HUD text)
-    const STATIC_FIRE_DURATION = 4000;
-    let staticFireStart = -10000;
-    let staticFireEnd = 0;
+    // 5.8-second Mechazilla Chopstick Catch state
+    const CATCH_DURATION = 5800;
+    let catchStart = -10000;
+    let catchEnd = 0;
+    let hasAutoCaught = false;
     let padHitbox = { x: 0, y: 0, w: 0, h: 0 };
+
+    function triggerCatch(withAudio = false) {
+        if (reducedMotion) return;
+        const now = performance.now();
+        catchStart = now;
+        catchEnd = now + CATCH_DURATION;
+        if (withAudio) playStarshipTakeoffAudio(4.2);
+    }
 
     // Subtle night-sky stars
     const STARS = Array.from({ length: 92 }, (_, i) => ({
@@ -48,9 +57,10 @@ export function initStarbaseFooter() {
         { u: 0.92, v: 0.26, scale: 0.95, speed: 0.0014 },
     ];
 
-    // Volumetric cryo vapor plumes & static-fire deluge steam clouds
+    // Cryo vapor plumes, deluge steam clouds & high-velocity Raptor sparks
     const cryoPuffs = [];
     const steamClouds = [];
+    const sparks = [];
 
     // Highway 4 Vehicles — 5 detailed Cybertrucks & Teslas cruising both lanes
     const VEHICLES = [
@@ -684,8 +694,16 @@ export function initStarbaseFooter() {
         sctx.restore();
     }
 
-    function drawLaunchComplex(padX, groundY, scale, elapsedSec, isDark, isFiring, fireIntensity) {
+    function drawLaunchComplex(padX, groundY, scale, elapsedSec, isDark, catchState) {
         sctx.save();
+
+        const {
+            isFiring,
+            fireIntensity,
+            boosterOffsetY,
+            boosterTilt,
+            armClamp,
+        } = catchState;
 
         const towerW = 28 * scale;
         const towerH = 220 * scale;
@@ -809,53 +827,27 @@ export function initStarbaseFooter() {
         sctx.fillStyle = isDark ? '#71717a' : '#a1a1aa';
         sctx.fillRect(olmX + 5, olmTopY - 2.2, olmW - 10, 2.4);
 
-        // --- 3. STARSHIP FLIGHT 14 + SUPER HEAVY BOOSTER ---
+        // --- 3. STARSHIP FLIGHT 14 (CAUGHT MID-AIR ABOVE THE OLM) ---
         const shipW = 19 * scale;
         const boosterH = 104 * scale;
         const interstageH = 7 * scale;
         const upperH = 78 * scale;
-        const stackBaseY = olmTopY - 1.5;
+        const catchHoverY = -24 * scale;
+        const stackBaseY = olmTopY - 1.5 + catchHoverY;
         const shipX = padX - shipW * 0.5;
+        const boosterTopY = stackBaseY - boosterH;
+        const interstageTopY = boosterTopY - interstageH;
 
+        const proximity = Math.max(0, 1 - Math.abs(boosterOffsetY) / (220 * scale));
         if (isFiring && fireIntensity > 0.02) {
-            const plumeH = (28 + Math.sin(elapsedSec * 52) * 3.5) * scale * fireIntensity;
-
             const groundWash = sctx.createRadialGradient(padX, groundY, 6, padX, groundY, 130 * scale);
-            groundWash.addColorStop(0, `rgba(251, 146, 60, ${(0.45 * fireIntensity).toFixed(2)})`);
-            groundWash.addColorStop(0.5, `rgba(249, 115, 22, ${(0.16 * fireIntensity).toFixed(2)})`);
+            groundWash.addColorStop(0, `rgba(251, 146, 60, ${(0.45 * fireIntensity * (0.35 + 0.65 * proximity)).toFixed(2)})`);
+            groundWash.addColorStop(0.5, `rgba(249, 115, 22, ${(0.16 * fireIntensity * proximity).toFixed(2)})`);
             groundWash.addColorStop(1, 'rgba(249, 115, 22, 0)');
             sctx.fillStyle = groundWash;
             sctx.beginPath();
             sctx.ellipse(padX, groundY, 130 * scale, 34 * scale, 0, Math.PI, Math.PI * 2);
             sctx.fill();
-
-            const plumeGrad = sctx.createLinearGradient(padX, stackBaseY, padX, stackBaseY + plumeH + 12);
-            plumeGrad.addColorStop(0, '#ffffff');
-            plumeGrad.addColorStop(0.24, '#fef08a');
-            plumeGrad.addColorStop(0.55, '#fb923c');
-            plumeGrad.addColorStop(0.84, 'rgba(234, 88, 12, 0.55)');
-            plumeGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
-            sctx.fillStyle = plumeGrad;
-            sctx.beginPath();
-            sctx.moveTo(shipX + 1.5, stackBaseY);
-            sctx.lineTo(shipX + shipW - 1.5, stackBaseY);
-            sctx.lineTo(padX + shipW * 0.85, stackBaseY + plumeH + 8);
-            sctx.lineTo(padX - shipW * 0.85, stackBaseY + plumeH + 8);
-            sctx.closePath();
-            sctx.fill();
-
-            sctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-            for (let d = 0; d < 3; d++) {
-                const dy = stackBaseY + (6 + d * 7) * scale * fireIntensity;
-                const dw = Math.max(1.8, (5.0 - d * 1.1) * scale);
-                sctx.beginPath();
-                sctx.moveTo(padX, dy - 3);
-                sctx.lineTo(padX + dw, dy);
-                sctx.lineTo(padX, dy + 3);
-                sctx.lineTo(padX - dw, dy);
-                sctx.closePath();
-                sctx.fill();
-            }
         }
 
         const ssGrad = sctx.createLinearGradient(shipX, 0, shipX + shipW, 0);
@@ -873,7 +865,73 @@ export function initStarbaseFooter() {
             ssGrad.addColorStop(1, '#52525b');
         }
 
-        const boosterTopY = stackBaseY - boosterH;
+        // Transform the full Starship 14 stack for descent + gimbal tilt correction
+        sctx.save();
+        sctx.translate(padX, stackBaseY + boosterOffsetY);
+        sctx.rotate(boosterTilt);
+        sctx.translate(-padX, -stackBaseY);
+
+        // 3-Engine Methalox Raptor Cluster Plume
+        if (isFiring && fireIntensity > 0.02) {
+            const outerH = (44 + Math.sin(elapsedSec * 52) * 5) * scale * fireIntensity;
+
+            // Soft golden-orange outer shear envelope
+            const outerGrad = sctx.createLinearGradient(padX, stackBaseY, padX, stackBaseY + outerH + 12);
+            outerGrad.addColorStop(0, 'rgba(254, 240, 138, 0.92)');
+            outerGrad.addColorStop(0.32, 'rgba(251, 146, 60, 0.72)');
+            outerGrad.addColorStop(0.72, 'rgba(234, 88, 12, 0.30)');
+            outerGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+            sctx.fillStyle = outerGrad;
+            sctx.beginPath();
+            sctx.moveTo(shipX + 2, stackBaseY);
+            sctx.lineTo(shipX + shipW - 2, stackBaseY);
+            sctx.quadraticCurveTo(padX + shipW * 0.65, stackBaseY + outerH * 0.55, padX + shipW * 0.52, stackBaseY + outerH + 10);
+            sctx.lineTo(padX - shipW * 0.52, stackBaseY + outerH + 10);
+            sctx.quadraticCurveTo(padX - shipW * 0.65, stackBaseY + outerH * 0.55, shipX + 2, stackBaseY);
+            sctx.closePath();
+            sctx.fill();
+
+            // 3 individual center Raptor methalox plasma jets (white -> ice-blue -> amber)
+            const engines = [
+                { dx: -3.8 * scale, phase: 0.0, lenMul: 0.86 },
+                { dx: 0, phase: 2.1, lenMul: 1.05 },
+                { dx: 3.8 * scale, phase: 4.3, lenMul: 0.88 },
+            ];
+            for (let e = 0; e < engines.length; e++) {
+                const eng = engines[e];
+                const ex = padX + eng.dx;
+                const jitter = Math.sin(elapsedSec * 74 + eng.phase) * 3.2 * scale;
+                const jetH = Math.max(8, (30 * eng.lenMul * scale + jitter) * fireIntensity);
+                const jetW = (e === 1 ? 3.2 : 2.5) * scale;
+
+                const jetGrad = sctx.createLinearGradient(ex, stackBaseY, ex, stackBaseY + jetH);
+                jetGrad.addColorStop(0, '#ffffff');
+                jetGrad.addColorStop(0.28, 'rgba(186, 230, 253, 0.96)');
+                jetGrad.addColorStop(0.62, 'rgba(253, 186, 116, 0.72)');
+                jetGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+
+                sctx.fillStyle = jetGrad;
+                sctx.beginPath();
+                sctx.moveTo(ex - jetW * 0.75, stackBaseY);
+                sctx.lineTo(ex + jetW * 0.75, stackBaseY);
+                sctx.quadraticCurveTo(ex + jetW * 1.1, stackBaseY + jetH * 0.5, ex, stackBaseY + jetH);
+                sctx.quadraticCurveTo(ex - jetW * 1.1, stackBaseY + jetH * 0.5, ex - jetW * 0.75, stackBaseY);
+                sctx.closePath();
+                sctx.fill();
+            }
+
+            // Blinding hot core right at the engine bells
+            const bellGlow = sctx.createRadialGradient(padX, stackBaseY + 2, 1, padX, stackBaseY + 3, 11 * scale);
+            bellGlow.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * fireIntensity).toFixed(2)})`);
+            bellGlow.addColorStop(0.5, `rgba(224, 242, 254, ${(0.55 * fireIntensity).toFixed(2)})`);
+            bellGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+            sctx.fillStyle = bellGlow;
+            sctx.beginPath();
+            sctx.arc(padX, stackBaseY + 3, 11 * scale, 0, Math.PI * 2);
+            sctx.fill();
+        }
+
+        // Booster stainless hull
         sctx.fillStyle = ssGrad;
         sctx.fillRect(shipX, boosterTopY, shipW, boosterH);
 
@@ -890,6 +948,7 @@ export function initStarbaseFooter() {
             sctx.stroke();
         }
 
+        // Grid fins
         const finY = boosterTopY + 7 * scale;
         sctx.fillStyle = '#18181b';
         sctx.fillRect(shipX - 5.5 * scale, finY, 5.5 * scale, 5 * scale);
@@ -897,7 +956,7 @@ export function initStarbaseFooter() {
         sctx.fillRect(shipX + 3 * scale, finY, 3.5 * scale, 5 * scale);
         sctx.fillRect(shipX + shipW - 6.5 * scale, finY, 3.5 * scale, 5 * scale);
 
-        const interstageTopY = boosterTopY - interstageH;
+        // Hot-staging interstage ring
         sctx.fillStyle = '#18181b';
         sctx.fillRect(shipX, interstageTopY, shipW, interstageH);
         sctx.fillStyle = isDark ? '#52525b' : '#71717a';
@@ -905,6 +964,7 @@ export function initStarbaseFooter() {
             sctx.fillRect(vx, interstageTopY + 1.5, 1.5, interstageH - 3);
         }
 
+        // Starship 14 Upper Stage
         const upperBaseY = interstageTopY;
         const bodyH = upperH * 0.58;
         const noseH = upperH - bodyH;
@@ -936,6 +996,7 @@ export function initStarbaseFooter() {
         sctx.fillText('14', shipX + shipW * 0.73, upperBaseY - bodyH * 0.42);
         sctx.restore();
 
+        // Aft flaps
         sctx.fillStyle = '#18181b';
         sctx.beginPath();
         sctx.moveTo(shipX, upperBaseY - 18 * scale);
@@ -954,6 +1015,7 @@ export function initStarbaseFooter() {
         sctx.closePath();
         sctx.fill();
 
+        // Forward flaps
         sctx.fillStyle = '#18181b';
         sctx.beginPath();
         sctx.moveTo(shipX + 1.5, noseStartY - 9 * scale);
@@ -970,15 +1032,29 @@ export function initStarbaseFooter() {
         sctx.closePath();
         sctx.fill();
 
+        // Warm rim-light on engine skirt during burn
         if (isFiring && fireIntensity > 0.05) {
-            sctx.fillStyle = `rgba(251, 146, 60, ${(0.24 * fireIntensity).toFixed(2)})`;
-            sctx.fillRect(towerX + towerW - 3, groundY - boosterH * 0.9, 3, boosterH * 0.9);
-            sctx.fillRect(shipX, stackBaseY - boosterH * 0.45, shipW, boosterH * 0.45);
+            const skirtGlow = sctx.createLinearGradient(0, stackBaseY, 0, stackBaseY - boosterH * 0.42);
+            skirtGlow.addColorStop(0, `rgba(254, 215, 170, ${(0.45 * fireIntensity).toFixed(2)})`);
+            skirtGlow.addColorStop(0.4, `rgba(251, 146, 60, ${(0.22 * fireIntensity).toFixed(2)})`);
+            skirtGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+            sctx.fillStyle = skirtGlow;
+            sctx.fillRect(shipX, stackBaseY - boosterH * 0.42, shipW, boosterH * 0.42);
         }
 
-        // --- 4. CHOPSTICK CATCH ARMS & QD UMBILICAL ARM ---
+        sctx.restore(); // End Starship 14 transform
+
+        // Warm tower reflection during landing burn
+        if (isFiring && fireIntensity > 0.05) {
+            sctx.fillStyle = `rgba(251, 146, 60, ${(0.24 * fireIntensity * proximity).toFixed(2)})`;
+            sctx.fillRect(towerX + towerW - 3, groundY - boosterH * 0.9, 3, boosterH * 0.9);
+        }
+
+        // --- 4. ANIMATED CHOPSTICK CATCH ARMS (AT MID-AIR CATCH HEIGHT) ---
         const armY = boosterTopY + 16 * scale;
         const armReach = (padX + shipW * 0.5 + 9 * scale) - (towerX + towerW);
+        const jawGap = (1 - armClamp) * 5.5 * scale;
+
         sctx.fillStyle = steelDark;
         sctx.fillRect(towerX + towerW - 3.5, armY - 7 * scale, 7, 16 * scale);
         sctx.fillStyle = steelBright;
@@ -989,23 +1065,11 @@ export function initStarbaseFooter() {
         sctx.moveTo(towerX + towerW + 1, armY + 8 * scale);
         sctx.lineTo(towerX + towerW + armReach * 0.56, armY);
         sctx.stroke();
-        sctx.fillStyle = '#18181b';
-        sctx.fillRect(shipX - 2.5, armY - 4, 3.5, 5.5);
-        sctx.fillRect(shipX + shipW - 1, armY - 4, 3.5, 5.5);
 
-        const qdY = interstageTopY - upperH * 0.16;
-        sctx.strokeStyle = steelBright;
-        sctx.lineWidth = 2.2;
-        sctx.beginPath();
-        sctx.moveTo(towerX + towerW, qdY);
-        sctx.lineTo(shipX, qdY);
-        sctx.stroke();
-        sctx.strokeStyle = steelDark;
-        sctx.lineWidth = 1.1;
-        sctx.beginPath();
-        sctx.moveTo(towerX + towerW, qdY + 6);
-        sctx.lineTo(shipX - 3, qdY);
-        sctx.stroke();
+        // Catch pads (close around the booster's upper pins)
+        sctx.fillStyle = '#18181b';
+        sctx.fillRect(shipX - 2.5 - jawGap, armY - 4, 3.5, 5.5);
+        sctx.fillRect(shipX + shipW - 1 + jawGap, armY - 4, 3.5, 5.5);
 
         padHitbox = {
             x: towerX - 16,
@@ -1018,13 +1082,17 @@ export function initStarbaseFooter() {
 
         return {
             qdVentX: shipX + 1,
-            qdVentY: qdY,
+            qdVentY: interstageTopY + 3 + boosterOffsetY,
             interstageVentX: shipX + shipW,
-            interstageVentY: interstageTopY + 3,
-            olmVentX: olmX + olmW,
-            olmVentY: olmTopY + 6,
+            interstageVentY: interstageTopY + 3 + boosterOffsetY,
             trenchX: padX,
             trenchY: groundY - 4,
+            nozzleX: padX,
+            nozzleY: stackBaseY + boosterOffsetY + 2,
+            groundY,
+            isFiring,
+            fireIntensity,
+            isExhaustOnGround: isFiring && proximity > 0.35,
         };
     }
 
@@ -1328,10 +1396,11 @@ export function initStarbaseFooter() {
             }
         }
 
-        if (vents && Math.random() < dt * 13) {
-            const r = Math.random();
-            const sx = r < 0.4 ? vents.qdVentX : r < 0.75 ? vents.interstageVentX : vents.olmVentX;
-            const sy = r < 0.4 ? vents.qdVentY : r < 0.75 ? vents.interstageVentY : vents.olmVentY;
+        // Cryo vapor vents from Starship interstage / QD only (not the OLM)
+        if (vents && Math.random() < dt * 11) {
+            const useQd = Math.random() < 0.45;
+            const sx = useQd ? vents.qdVentX : vents.interstageVentX;
+            const sy = useQd ? vents.qdVentY : vents.interstageVentY;
             cryoPuffs.push({
                 x: sx,
                 y: sy,
@@ -1355,8 +1424,43 @@ export function initStarbaseFooter() {
             pt.r += dt * 5.8;
         }
 
-        const isFiring = now < staticFireEnd;
-        if (isFiring && vents) {
+        // High-velocity incandescent sparks from the 3-Raptor cluster
+        if (vents && vents.isFiring && vents.fireIntensity > 0.12) {
+            const count = Math.random() < 0.55 ? 2 : 1;
+            for (let k = 0; k < count; k++) {
+                sparks.push({
+                    x: vents.nozzleX + (Math.random() - 0.5) * 10,
+                    y: vents.nozzleY + Math.random() * 4,
+                    vx: (Math.random() - 0.5) * 30,
+                    vy: 150 + Math.random() * 140,
+                    life: 0,
+                    maxLife: 0.35 + Math.random() * 0.4,
+                    bounced: false,
+                });
+            }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.life += dt;
+            if (sp.life >= sp.maxLife) {
+                sparks.splice(i, 1);
+                continue;
+            }
+            sp.x += sp.vx * dt;
+            sp.y += sp.vy * dt;
+            if (vents && !sp.bounced && sp.y >= vents.groundY - 3) {
+                sp.y = vents.groundY - 3;
+                sp.vx = (Math.random() > 0.5 ? 1 : -1) * (55 + Math.random() * 100);
+                sp.vy = -(16 + Math.random() * 36);
+                sp.bounced = true;
+            } else if (sp.bounced) {
+                sp.vy += 120 * dt;
+                sp.vx *= 0.96;
+            }
+        }
+
+        if (vents && vents.isExhaustOnGround) {
             for (let s = 0; s < 3; s++) {
                 const side = Math.random() > 0.5 ? 1 : -1;
                 steamClouds.push({
@@ -1405,13 +1509,38 @@ export function initStarbaseFooter() {
             leftMargin,
         } = getMetrics();
 
-        const isFiring = !reducedMotion && now < staticFireEnd;
+        // Compute Mechazilla Catch timeline
+        const isCatching = !reducedMotion && now < catchEnd;
+        let boosterOffsetY = 0;
+        let boosterTilt = 0;
+        let armClamp = 1; // 1 = clamped shut, 0 = open wide
+        let isFiring = false;
         let fireIntensity = 0;
-        if (isFiring) {
-            const prog = (now - staticFireStart) / STATIC_FIRE_DURATION;
-            if (prog < 0.10) fireIntensity = prog / 0.10;
-            else if (prog > 0.72) fireIntensity = Math.max(0, (1 - prog) / 0.28);
-            else fireIntensity = 1;
+
+        if (isCatching) {
+            const p = Math.min(1, Math.max(0, (now - catchStart) / CATCH_DURATION));
+
+            if (p < 0.68) {
+                // Phase 1: Descent + Gimbal Straightening + Landing Burn
+                const t = p / 0.68;
+                const easeOut = 1 - Math.pow(1 - t, 3);
+                boosterOffsetY = -(1 - easeOut) * (240 * centerScale);
+                boosterTilt = -(1 - easeOut) * 0.11;
+                armClamp = 0;
+                isFiring = true;
+                fireIntensity = t < 0.15 ? t / 0.15 : t > 0.85 ? (1 - t) / 0.15 : 1;
+            } else if (p < 0.84) {
+                // Phase 2: Chopstick Clamp + Damped Spring Settle
+                const t = (p - 0.68) / 0.16;
+                armClamp = Math.min(1, t * 2.2);
+                boosterOffsetY = Math.sin(t * Math.PI * 2) * (1 - t) * 2.8 * centerScale;
+                isFiring = false;
+                fireIntensity = 0;
+            } else {
+                // Phase 3: Caught & Suspended Mid-Air
+                armClamp = 1;
+                boosterOffsetY = 0;
+            }
         }
 
         sctx.save();
@@ -1507,8 +1636,14 @@ export function initStarbaseFooter() {
         drawScrub(width * 0.70, groundY, 26, isDark);
         drawScrub(width * 0.88, groundY, 24, isDark);
 
-        // --- 5. CENTERPIECE: OLM + MECHAZILLA + STARSHIP FLIGHT 14 ---
-        const vents = drawLaunchComplex(padX, groundY, centerScale, elapsedSec, isDark, isFiring, fireIntensity);
+        // --- 5. CENTERPIECE: OLM + MECHAZILLA + STARSHIP 14 CATCH ---
+        const vents = drawLaunchComplex(padX, groundY, centerScale, elapsedSec, isDark, {
+            isFiring,
+            fireIntensity,
+            boosterOffsetY,
+            boosterTilt,
+            armClamp,
+        });
 
         updateSimulation(dt, now, vents);
 
@@ -1555,6 +1690,25 @@ export function initStarbaseFooter() {
             sctx.beginPath();
             sctx.arc(sc.x, sc.y, sc.r, 0, Math.PI * 2);
             sctx.fill();
+        }
+
+        // Render high-velocity incandescent sparks
+        if (sparks.length) {
+            sctx.save();
+            sctx.lineCap = 'round';
+            for (let i = 0; i < sparks.length; i++) {
+                const sp = sparks[i];
+                const alpha = Math.max(0, 1 - sp.life / sp.maxLife);
+                sctx.strokeStyle = sp.bounced
+                    ? `rgba(251, 146, 60, ${(alpha * 0.9).toFixed(2)})`
+                    : `rgba(254, 240, 138, ${alpha.toFixed(2)})`;
+                sctx.lineWidth = sp.bounced ? 1.1 : 1.3;
+                sctx.beginPath();
+                sctx.moveTo(sp.x, sp.y);
+                sctx.lineTo(sp.x - sp.vx * 0.025, sp.y - sp.vy * 0.025);
+                sctx.stroke();
+            }
+            sctx.restore();
         }
 
         // --- 6. CONCRETE OBSERVATION WALKWAY & STROLLING ENGINEERS ---
@@ -1615,7 +1769,7 @@ export function initStarbaseFooter() {
 
         sctx.restore();
     }
-    // Click on Starship or Mechazilla triggers 4-second Raptor Static Fire + subtle takeoff audio
+
     function isPointOnPad(clientX, clientY) {
         const box = sbCanvas.getBoundingClientRect();
         const x = clientX - box.left;
@@ -1634,10 +1788,7 @@ export function initStarbaseFooter() {
 
     sbCanvas.addEventListener('click', (e) => {
         if (isPointOnPad(e.clientX, e.clientY)) {
-            const now = performance.now();
-            staticFireStart = now;
-            staticFireEnd = now + STATIC_FIRE_DURATION;
-            playStarshipTakeoffAudio(STATIC_FIRE_DURATION / 1000);
+            triggerCatch(true);
         }
     });
 
@@ -1677,8 +1828,17 @@ export function initStarbaseFooter() {
             (entries) => {
                 entries.forEach((entry) => {
                     isVisible = entry.isIntersecting;
-                    if (isVisible) startLoop();
-                    else stopLoop();
+                    if (isVisible) {
+                        startLoop();
+                        if (!hasAutoCaught && !reducedMotion) {
+                            hasAutoCaught = true;
+                            setTimeout(() => {
+                                if (isVisible) triggerCatch(false);
+                            }, 420);
+                        }
+                    } else {
+                        stopLoop();
+                    }
                 });
             },
             { threshold: 0.01 }
