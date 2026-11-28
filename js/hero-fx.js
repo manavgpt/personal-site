@@ -107,7 +107,7 @@ export function initInteractiveAvatar() {
         avatar.classList.add('sprite-ready');
         initTracking();
     };
-    sheet.src = 'images/avatar-sheet.png';
+    sheet.src = 'images/avatar-sheet.webp';
 
     function initTracking() {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

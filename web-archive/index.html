@@ -249,11 +249,11 @@
         document.addEventListener("visibilitychange", () => {
             if (document.hidden) {
                 // User switched to another tab
-                favicon.href = "/inactive.png";
+                favicon.href = "/images/inactive.png";
                 document.title = "where'd you go?";
             } else {
                 // User returned
-                favicon.href = "/active.png";
+                favicon.href = "/images/active.png";
                 document.title = "finally, you found me!";
             }
         });

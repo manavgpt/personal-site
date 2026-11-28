@@ -180,7 +180,7 @@ export function initSnow() {
         sizeCanvas();
         start();
     };
-    img.src = 'images/snow.png';
+    img.src = 'images/snow.webp';
 
     if (typeof IntersectionObserver === 'function') {
         new IntersectionObserver(

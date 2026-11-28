@@ -576,7 +576,7 @@ export function initDynamicFavicon() {
 
     function updateFavicon() {
         const isInactive = document.hidden || !document.hasFocus();
-        const target = isInactive ? 'images/inactive.png' : 'images/active.png';
+        const target = isInactive ? 'images/inactive.webp' : 'images/active.webp';
         if (target === currentState) return;
         currentState = target;
         setFavicon(target);

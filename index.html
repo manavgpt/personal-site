@@ -9,12 +9,9 @@
     <!-- Favicons & Avatar Preloads -->
     <link id="favicon" rel="icon" type="image/png" sizes="192x192" href="images/active.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/active.png" />
-    <link rel="preload" as="image" href="images/inactive.png" />
-    <link rel="preload" as="image" href="images/idle.png" />
-    <link rel="preload" as="image" href="images/avatar-sheet.png" />
-    <link rel="preload" as="image" href="images/dizzy.png" />
-    <link rel="preload" as="image" href="images/poked.png" />
-    <link rel="preload" as="image" href="images/snow.png" />
+    <link rel="preload" as="image" href="images/idle.webp" />
+    <link rel="preload" as="image" href="images/avatar-sheet.webp" />
+    <link rel="preload" as="image" href="images/snow.webp" />
 
     <!-- Google Fonts: Inter (Swiss Technical UI/Body) & JetBrains Mono (Metadata/Indices/Tags) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -719,9 +716,8 @@
     <div id="modalOverlay"
         class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-[2px] modal-backdrop opacity-0"
         role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-        <div id="modalPanel" data-lenis-prevent class="w-full max-w-[640px] max-h-[85vh] overflow-y-auto class=" w-full
-            max-w-[640px] max-h-[85vh] overflow-y-auto rounded-xl border theme-border bg-[var(--bg)] shadow-2xl p-6
-            sm:p-7 modal-panel scale-95 opacity-0">
+        <div id="modalPanel" data-lenis-prevent
+            class="w-full max-w-[640px] max-h-[85vh] overflow-y-auto rounded-xl modal-panel scale-95 opacity-0">
             <!-- Modal Top Meta + Close -->
             <div class="flex items-center justify-between gap-4 pb-4 border-b theme-border">
                 <span id="modalKicker" class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
