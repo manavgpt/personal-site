@@ -557,23 +557,6 @@ export function initObservers() {
 export function initDynamicFavicon() {
     let currentState = null;
 
-    function setFavicon(src) {
-        try {
-            document.querySelectorAll("link[rel*='icon']").forEach((el) => el.remove());
-
-            const link = document.createElement('link');
-            link.id = 'favicon';
-            link.rel = 'icon';
-            link.type = 'image/png';
-
-            const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-            link.href = isHttp ? `${src}?v=${Date.now()}` : src;
-            document.head.appendChild(link);
-        } catch (err) {
-            // Silently ignore favicon update errors in restricted environments
-        }
-    }
-
     function updateFavicon() {
         const isInactive = document.hidden || !document.hasFocus();
         const target = isInactive ? 'images/inactive.webp' : 'images/active.webp';
