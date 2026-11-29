@@ -1691,3 +1691,31 @@ html.dark #modalPanel {
         transition: opacity 0.3s ease;
     }
 }
+
+/* Star-Ended Bookmark on Favorite Spines */
+.book-ribbon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ef4444;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.book-ribbon-strap {
+    width: 3px;
+    height: 7px;
+    background: currentColor;
+}
+
+.book-ribbon-star {
+    width: 10px;
+    height: 10px;
+}
+
+.book-spine-cap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}

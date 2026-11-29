@@ -203,6 +203,7 @@ export const BOOKS = [
         capBg: '#27272a',
         capInk: '#e4e4e7',
         backBg: '#111113',
+        favorite: true,
         takeaways: [
             'End-to-end integration of hardware, software, and typography creates products that feel inevitable rather than assembled.',
             'Saying no to a hundred good ideas is the prerequisite for shipping one enduring design.',
@@ -363,6 +364,7 @@ export const BOOKS = [
         capBg: '#111',
         capInk: '#f8f3d8',
         backBg: '#1b2130',
+        favorite: true,
         takeaways: [
             'Wisdom cannot be transferred solely through doctrine; it has to be forged through direct iteration and lived experience.',
             'Detachment from noise—listening like the river—clarifies what actually matters in both craft and life.',
@@ -488,6 +490,7 @@ export const BOOKS = [
         capBg: '#201d1e',
         capInk: '#e4dcd3',
         backBg: '#09090b',
+        favorite: true,
         takeaways: [
             'Control over language directly constrains the space of thoughts a society—or an engineering org—can express.',
             'Centralized, unaccountable information systems inevitably optimize for narrative preservation over ground truth.',
@@ -536,6 +539,7 @@ export const BOOKS = [
         capBg: '#f4f1ea',
         capInk: '#0f2922',
         backBg: '#18181b',
+        favorite: true,
         takeaways: [
             'Question every requirement—especially ones from smart people—and delete parts or processes before trying to optimize them.',
             'Tight hardware-software feedback loops and vertical integration compress iteration cycles from years into weeks.',

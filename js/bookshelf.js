@@ -15,6 +15,13 @@ export function initBookshelf() {
             const coverInner = book.coverImg
                 ? `<img src="${book.coverImg}" alt="${book.title} cover" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
                 : book.coverHtml;
+            const ribbon = book.favorite
+                ? `<span class="book-ribbon" title="Favorite read" aria-hidden="true">
+                       <svg viewBox="0 0 24 24" fill="currentColor" class="w-2.5 h-2.5">
+                           <path d="M12 2.2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.3l-5.9 3.2 1.2-6.6-4.9-4.7 6.7-.9L12 2.2z"/>
+                       </svg>
+                   </span>`
+                : '';
 
             return `
                 <div
@@ -23,8 +30,9 @@ export function initBookshelf() {
                     tabindex="0"
                     data-book-id="${book.id}"
                     data-active="${isActive}"
+                    data-favorite="${Boolean(book.favorite)}"
                     aria-expanded="${isActive}"
-                    aria-label="${book.title} by ${book.author}."
+                    aria-label="${book.title} by ${book.author}${book.favorite ? ' (Favorite)' : ''}."
                 >
                     <div class="book-shadow" aria-hidden="true"></div>
                     <div class="book-3d">
@@ -32,7 +40,8 @@ export function initBookshelf() {
                         <div class="book-pages" aria-hidden="true"></div>
                         <div class="book-spine" style="background-color: ${book.spineBg}; color: ${book.spineInk};">
                             <div class="book-spine-cap" style="background-color: ${book.capBg}; color: ${book.capInk};">
-                                ${book.num}
+                                <span>${book.num}</span>
+                                ${ribbon}
                             </div>
                             <div class="book-spine-title">${book.title}</div>
                             <div class="book-spine-author">${book.author}</div>
@@ -65,8 +74,7 @@ export function initBookshelf() {
         if (!book) return;
 
         openModal({
-            kicker: `READING NOTES · #${book.num} · ${book.category.toUpperCase()}`,
-            title: `${book.title} — ${book.author}`,
+            kicker: `READING NOTES · #${book.num} · ${book.category.toUpperCase()}${book.favorite ? ' · FAVORITE' : ''}`,
             html: `
                 <div class="space-y-5">
                     <blockquote class="p-4 rounded-lg border theme-border theme-surface italic text-[13.5px] leading-relaxed text-[var(--text)]">
