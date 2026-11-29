@@ -1598,3 +1598,96 @@ html.dark #modalPanel {
         inset 0 -1px 0 rgba(255, 255, 255, 0.06),
         0 32px 72px -12px rgba(0, 0, 0, 0.72);
 }
+
+.quote-rotator {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Top-half progressive blur lens — only active during .is-rolling */
+.quote-rotator::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 34%;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom,
+            black 0%,
+            black 35%,
+            transparent 100%);
+    mask-image: linear-gradient(to bottom,
+            black 0%,
+            black 35%,
+            transparent 100%);
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.quote-rotator.is-rolling::before {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.12s ease, visibility 0s;
+}
+
+.quote-cylinder {
+    display: grid;
+    perspective: 420px;
+    padding: 48px 0;
+    -webkit-mask-image: linear-gradient(to bottom,
+            transparent 0%,
+            black 22%,
+            black 78%,
+            transparent 100%);
+    mask-image: linear-gradient(to bottom,
+            transparent 0%,
+            black 22%,
+            black 78%,
+            transparent 100%);
+}
+
+.quote-item {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    transform-origin: 50% 50% -140px;
+    transform: rotateX(-42deg);
+    opacity: 0;
+    transition:
+        transform 1.3s cubic-bezier(0.45, 0, 0.25, 1),
+        opacity 0.9s ease 0.12s;
+    pointer-events: none;
+}
+
+.quote-item.is-active {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.quote-item.is-exiting {
+    transform: rotateX(42deg);
+    opacity: 0;
+    transition:
+        transform 1.3s cubic-bezier(0.45, 0, 0.25, 1),
+        opacity 0.75s ease;
+}
+
+.quote-item.is-resetting {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quote-rotator::before {
+        display: none;
+    }
+
+    .quote-item {
+        transform: none !important;
+        transition: opacity 0.3s ease;
+    }
+}

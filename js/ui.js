@@ -817,3 +817,64 @@ export function initCommandPalette(openProjectModal) {
         }
     });
 }
+export function initQuoteRotator(intervalMs = 6000) {
+    const container = document.getElementById('quoteRotator');
+    if (!container) return;
+
+    const items = Array.from(container.querySelectorAll('.quote-item'));
+    if (items.length < 2) return;
+
+    let current = 0;
+    let timer = null;
+    let rollTimer = null;
+
+    items.forEach((item, i) => {
+        item.style.transform = '';
+        item.classList.toggle('is-active', i === 0);
+        item.classList.remove('is-exiting', 'is-resetting');
+    });
+
+    const rollNext = () => {
+        const prev = items[current];
+        current = (current + 1) % items.length;
+        const next = items[current];
+
+        container.classList.add('is-rolling');
+        clearTimeout(rollTimer);
+        rollTimer = setTimeout(() => {
+            container.classList.remove('is-rolling');
+        }, 650);
+
+        prev.classList.remove('is-active');
+        prev.classList.add('is-exiting');
+
+        next.classList.remove('is-exiting', 'is-resetting');
+        next.classList.add('is-active');
+
+        setTimeout(() => {
+            prev.classList.add('is-resetting');
+            prev.classList.remove('is-exiting');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    prev.classList.remove('is-resetting');
+                });
+            });
+        }, 1350);
+    };
+
+    const start = () => {
+        clearInterval(timer);
+        timer = setInterval(rollNext, intervalMs);
+    };
+
+    const stop = () => clearInterval(timer);
+
+    container.addEventListener('mouseenter', stop);
+    container.addEventListener('mouseleave', start);
+    container.addEventListener('click', () => {
+        rollNext();
+        start();
+    });
+
+    start();
+}

@@ -1,10 +1,6 @@
 import { initGitHubGraph } from './github-graph.js';
 import { initTheme } from './theme.js';
 import { initSmoothScroll } from './smooth-scroll.js';
-
-// Inside your DOMContentLoaded / init block:
-initSmoothScroll();
-
 import {
     initModal,
     initResumeAndCopy,
@@ -12,6 +8,7 @@ import {
     initDynamicFavicon,
     initMorphingNavbar,
     initCommandPalette,
+    initQuoteRotator,
 } from './ui.js';
 import {
     initProjects,
@@ -28,6 +25,7 @@ import { initGlobe3D } from './canvas/globe-3d.js';
 import { initStarbaseFooter } from './canvas/starbase-footer.js';
 
 const initializers = [
+    initSmoothScroll,
     initTheme,
     initModal,
     initResumeAndCopy,
@@ -47,6 +45,7 @@ const initializers = [
     initGlobe3D,
     initStarbaseFooter,
     initGitHubGraph,
+    initQuoteRotator,
     () => initCommandPalette(openProjectModal),
 ];
 
