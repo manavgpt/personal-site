@@ -110,13 +110,13 @@
         <header class="site-nav">
             <div class="px-5 sm:px-7 h-14 flex sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3">
 
-                <!-- Left: Minimal Brand Mark -->
+                <!-- Left: Minimal Brand Mark (ONLY ONE <a> tag here) -->
                 <a href="#hero"
-                    class="inline-flex items-center gap-2 font-sans text-base font-semibold tracking-tight text-[var(--text)] hover:opacity-75 transition-opacity shrink-0 sm:justify-self-start"
+                    class="inline-flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0 sm:justify-self-start"
                     aria-label="Manav Chaudhari Home">
-                    <span>Manav</span>
+                    <img src="images/initial.png" alt="Manav Chaudhari"
+                        class="h-6 w-auto object-contain select-none dark:brightness-110 transition-[filter] duration-200" />
                 </a>
-
 
                 <!-- Center: Clean Section Links -->
                 <!-- Center: Clean Section Links (Desktop only; mobile uses bottom jump pill) -->
@@ -138,7 +138,7 @@
                     <!-- Crisp Light/Dark Toggle Button + Tooltip -->
                     <div class="relative group shrink-0">
                         <button id="themeToggleBtn" type="button" aria-label="Toggle color theme"
-                            class="w-8 h-8 rounded-lg border theme-border hover:border-[var(--border-strong)] hover:bg-[var(--surface)] flex items-center justify-center text-[var(--text)] transition-all cursor-pointer">
+                            class="w-8 h-8 rounded-lg  theme-border hover:border-[var(--border-strong)] hover:bg-[var(--surface)] flex items-center justify-center text-[var(--text)] transition-all cursor-pointer">
                             <!-- Sun Icon (shown in Dark Mode) -->
                             <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
