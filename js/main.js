@@ -9,6 +9,7 @@ import {
     initMorphingNavbar,
     initCommandPalette,
     initQuoteRotator,
+    initLiveActivity,
 } from './ui.js';
 import {
     initProjects,
@@ -46,6 +47,7 @@ const initializers = [
     initStarbaseFooter,
     initGitHubGraph,
     initQuoteRotator,
+    initLiveActivity,
     () => initCommandPalette(openProjectModal),
 ];
 
