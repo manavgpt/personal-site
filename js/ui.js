@@ -663,7 +663,7 @@ export function initCommandPalette(openProjectModal) {
         // 1. Navigate (mirrors 0–6 deterministic shortcuts)
         { group: 'Navigate', icon: ICONS.nav, label: 'Full Portfolio (Overview)', keywords: 'home intro about', kbd: '0', run: () => go('hero') },
         { group: 'Navigate', icon: ICONS.nav, label: 'Projects', keywords: 'work code builds', kbd: '1', run: () => go('projects') },
-        { group: 'Navigate', icon: ICONS.nav, label: 'Experience', keywords: 'career jobs roles', kbd: '2', run: () => go('experience') },
+        // { group: 'Navigate', icon: ICONS.nav, label: 'Experience', keywords: 'career jobs roles', kbd: '2', run: () => go('experience') },
         { group: 'Navigate', icon: ICONS.nav, label: 'Tech Stack', keywords: 'tools languages', kbd: '3', run: () => go('stack') },
         { group: 'Navigate', icon: ICONS.nav, label: 'Technical Notes', keywords: 'writing blog articles', kbd: '4', run: () => go('notes') },
         { group: 'Navigate', icon: ICONS.nav, label: 'Reading Bookshelf', keywords: 'books snow', kbd: '5', run: () => go('reads') },
