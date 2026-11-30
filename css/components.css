@@ -1141,16 +1141,6 @@ html.dark .gh-ship-flap {
     transition: background-color 180ms ease;
 }
 
-.contact-cell-last {
-    grid-column: span 2;
-}
-
-@media (min-width: 640px) {
-    .contact-cell-last {
-        grid-column: span 1;
-    }
-}
-
 .contact-cell:hover {
     background-color: var(--surface-hover);
 }
