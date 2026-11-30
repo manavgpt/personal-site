@@ -36,11 +36,15 @@
     <link rel="preload" as="image" href="images/avatar-sheet.webp" />
     <link rel="preload" as="image" href="images/snow.webp" />
 
-    <!-- Google Fonts: Inter (Swiss Technical UI/Body) & JetBrains Mono (Metadata/Indices/Tags) -->
+    <!-- Fonts (Option 5: Architectural Neo-Grotesque — General Sans + JetBrains Mono + Instrument Serif) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+        href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
+        rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet" />
 
     <!-- Tailwind CSS CDN -->
@@ -67,8 +71,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        sans: ['"General Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
                         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
                     },
                 },

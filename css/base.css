@@ -341,7 +341,7 @@ html.dark .site-nav-wrap.is-scrolled .site-nav {
     align-items: center;
     gap: 7px;
     color: var(--muted);
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
 }
 
@@ -427,4 +427,45 @@ html.theme-transitioning *::after {
         opacity: 1;
         transform: none;
     }
+}
+
+/* =====================================================================
+ * TYPOGRAPHY TOKENS & MICRO-TYPOGRAPHY (OPTION 5: GENERAL SANS)
+ * =================================================================== */
+:root {
+    --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+body {
+    text-rendering: optimizeLegibility;
+}
+
+h1 {
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+h2 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+h3 {
+    letter-spacing: -0.018em;
+}
+
+/* Telemetry precision: tabular numerals for clocks, indices & counts */
+.font-mono,
+#istClockText,
+#ghTotalCount,
+.gh-cell,
+.spy-link {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Crisp tracking on uppercase section kickers (00 / ABOUT, etc.) */
+section .font-mono.uppercase {
+    letter-spacing: 0.14em;
 }
