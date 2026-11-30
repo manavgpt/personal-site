@@ -909,6 +909,7 @@ export function initLiveActivity() {
     const handleEl = document.getElementById('discordHandle');
 
     if (!wrapper || DISCORD_ID === 'YOUR_DISCORD_ID_HERE') return;
+    if (iconEl) iconEl.remove();
 
     const statusColors = {
         online: 'bg-emerald-500',
@@ -917,36 +918,35 @@ export function initLiveActivity() {
         offline: 'bg-zinc-500',
     };
 
-    // Map app names / Discord activity types to clean icons
-    const ICONS = {
-        laptop: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
-        code: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-        music: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-        video: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
-        ai: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>`,
-        note: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
-        x: `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
-        github: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
-        activity: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
-    };
-
-    const getIcon = (activity, isSpotify) => {
-        if (isSpotify) return ICONS.music;
-        if (!activity) return ICONS.laptop;
-        const name = activity.name.toLowerCase();
-        if (name.includes('code') || name.includes('cursor')) return ICONS.code;
-        if (name.includes('gemini') || name.includes('chatgpt')) return ICONS.ai;
-        if (name.includes('notion')) return ICONS.note;
-        if (name.includes('apple music') || name.includes('spotify')) return ICONS.music;
-        if (name.includes('youtube') || name.includes('netflix')) return ICONS.video;
-        if (name.includes('x.com') || name.includes('twitter')) return ICONS.x;
-        if (name.includes('github')) return ICONS.github;
-        if (activity.type === 3) return ICONS.video;
-        if (activity.type === 2) return ICONS.music;
-        return ICONS.activity;
-    };
-
     const BLOCKED_APPS = ['whatsapp', 'messages'];
+
+    const WATCH_PLATFORMS = [
+        { name: 'Netflix', keys: ['netflix'], appIds: ['499981204045430784', '926541425682829352'] },
+        { name: 'YouTube', keys: ['youtube'], appIds: ['463097721130188830'] },
+        { name: 'Prime Video', keys: ['prime video', 'amazon prime', 'primevideo'], appIds: ['705139844883677224'] },
+        { name: 'Twitch', keys: ['twitch'], appIds: ['802958789555781663'] },
+        { name: 'Disney+', keys: ['disney+', 'disney plus', 'hotstar'], appIds: ['630236276829716483'] },
+        { name: 'Crunchyroll', keys: ['crunchyroll'], appIds: ['608065709741965327'] },
+    ];
+
+    const detectWatchPlatform = (activity) => {
+        if (!activity) return null;
+        const appId = String(activity.application_id || '');
+        const haystack = [
+            activity.name,
+            activity.assets?.small_text,
+            activity.assets?.large_text,
+            activity.assets?.large_image,
+        ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+
+        const match = WATCH_PLATFORMS.find(
+            (p) => p.appIds.includes(appId) || p.keys.some((k) => haystack.includes(k))
+        );
+        return match ? match.name : null;
+    };
 
     const render = (data) => {
         if (!data) return;
@@ -959,30 +959,70 @@ export function initLiveActivity() {
             handleEl.textContent = `@${data.discord_user.username}`;
         }
 
-        // Ignore custom status (type 4) and blocked apps
         const activity = (data.activities || []).find(
             (a) => a.type !== 4 && !BLOCKED_APPS.includes(a.name.toLowerCase())
         );
 
+        // Hide title & separator so the entire status renders as one plain-text line
+        const sepEl = subEl?.previousElementSibling;
+        if (titleEl) titleEl.classList.add('hidden');
+        if (sepEl) sepEl.classList.add('hidden');
+
+        const setPlainText = (text) => {
+            if (!subEl) return;
+            subEl.textContent = text;
+            subEl.classList.remove('hidden');
+        };
+
         if (data.listening_to_spotify && data.spotify) {
-            iconEl.innerHTML = getIcon(null, true);
-            titleEl.textContent = data.spotify.song;
-            subEl.textContent = `by ${data.spotify.artist}`;
+            setPlainText(`Currently listening to ${data.spotify.song} by ${data.spotify.artist} on Spotify`);
         } else if (activity) {
-            iconEl.innerHTML = getIcon(activity, false);
-            titleEl.textContent = activity.name;
-            const parts = [activity.details, activity.state].filter(Boolean);
-            subEl.textContent = parts.join(' · ') || 'Active now';
+            const name = (activity.name || '').trim();
+            const norm = (s) => (s || '').trim().toLowerCase();
+            const platform = detectWatchPlatform(activity);
+            const isWatching = activity.type === 3 || Boolean(platform);
+
+            if (isWatching) {
+                const nameIsPlatform = platform && norm(name) === norm(platform);
+                const content = nameIsPlatform
+                    ? (activity.details || activity.state || '').trim()
+                    : name;
+
+                if (content && platform) {
+                    setPlainText(`Currently watching ${content} on ${platform}`);
+                } else if (content) {
+                    setPlainText(`Currently watching ${content}`);
+                } else {
+                    setPlainText(`Currently watching ${platform || 'a video'}`);
+                }
+            } else {
+                const details = (activity.details || '').trim();
+                const state = (activity.state || '').trim();
+                const displayApp = name.replace(/\.com$/i, '');
+
+                let sub = '';
+                if (details.endsWith(':') && state) {
+                    sub = `${details.slice(0, -1).trim()} ${state}`;
+                } else {
+                    sub = [details, state].find((s) => s && norm(s) !== norm(name)) || '';
+                }
+
+                if (/^[a-z]+ing\b/i.test(sub)) {
+                    const action = sub.charAt(0).toLowerCase() + sub.slice(1);
+                    setPlainText(`Currently ${action} on ${displayApp}`);
+                } else if (sub) {
+                    setPlainText(`Currently on ${displayApp} — ${sub}`);
+                } else {
+                    setPlainText(`Currently on ${displayApp}`);
+                }
+            }
         } else {
-            iconEl.innerHTML = ICONS.laptop;
-            titleEl.textContent = status === 'offline' ? 'Offline' : 'Online on Mac';
-            subEl.textContent = status === 'offline' ? 'Away from keyboard' : 'Chilling / browsing';
+            setPlainText(status === 'offline' ? 'Offline' : 'Online on Mac');
         }
 
         wrapper.classList.remove('opacity-0');
     };
 
-    // Real-time WebSocket connection to Lanyard
     let ws;
     let heartbeat;
 
@@ -992,7 +1032,6 @@ export function initLiveActivity() {
         ws.onmessage = (event) => {
             const { op, t, d } = JSON.parse(event.data);
 
-            // Op 1: Hello — start heartbeat & subscribe to your Discord ID
             if (op === 1) {
                 clearInterval(heartbeat);
                 heartbeat = setInterval(() => {
@@ -1007,7 +1046,6 @@ export function initLiveActivity() {
                 }));
             }
 
-            // Op 0: Initial state or live presence update
             if (op === 0 && (t === 'INIT_STATE' || t === 'PRESENCE_UPDATE')) {
                 render(d);
             }
@@ -1015,7 +1053,7 @@ export function initLiveActivity() {
 
         ws.onclose = () => {
             clearInterval(heartbeat);
-            setTimeout(connect, 5000); // auto-reconnect
+            setTimeout(connect, 5000);
         };
     };
 
