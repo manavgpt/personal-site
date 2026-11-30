@@ -45,19 +45,19 @@ function applyThemeClasses(mode, marketData = null, notify = true) {
     htmlEl.classList.remove('dark', 'market-mode', 'market-up', 'market-down');
 
     if (mode === 'light') {
-        localStorage.setItem('theme', 'light');
+        // localStorage.setItem('theme', 'light');
         if (notify) {
             playThemeSwitchSound(false);
         }
     } else if (mode === 'dark') {
         htmlEl.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
+        // localStorage.setItem('theme', 'dark');
         if (notify) {
             playThemeSwitchSound(true);
         }
     } else if (mode === 'market') {
         htmlEl.classList.add('dark', 'market-mode');
-        localStorage.setItem('theme', 'market');
+        // localStorage.setItem('theme', 'market');
 
         if (marketData) {
             htmlEl.classList.add(marketData.isUp ? 'market-up' : 'market-down');

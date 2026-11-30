@@ -1746,3 +1746,27 @@ html.market-mode #moonIcon {
 html.market-mode #marketIcon {
     display: block !important;
 }
+
+/* Market mode -> show Market trend icon */
+html.market-mode #themeToggleBtn #marketIcon {
+    display: block;
+}
+
+#themeToggleBtn .theme-icon {
+    display: none;
+}
+
+/* Active Light mode -> show Sun */
+html:not(.dark):not(.market-mode) #themeToggleBtn #sunIcon {
+    display: block;
+}
+
+/* Active Dark mode (non-market) -> show Moon */
+html.dark:not(.market-mode) #themeToggleBtn #moonIcon {
+    display: block;
+}
+
+/* Active Market mode -> show Market trend icon */
+html.market-mode #themeToggleBtn #marketIcon {
+    display: block;
+}
