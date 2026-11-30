@@ -7,34 +7,42 @@ body {
 
 :root {
     --bg: #f8f7f4;
-    --surface: #fafafa;
-    --surface-hover: #f4f4f5;
-    --border: #e4e4e7;
-    --border-strong: #d4d4d8;
+    --surface: #f2f1ed;
+    --surface-hover: #eae9e4;
+    --border: rgba(24, 24, 27, 0.09);
+    --border-strong: rgba(24, 24, 27, 0.20);
     --text: #18181b;
     --text-secondary: #3f3f46;
-    --muted: #71717a;
+    --muted: #5c5c63;
     --accent: #059669;
-    --accent-soft: rgba(5, 150, 105, 0.1);
-    --hatch: rgba(24, 24, 27, 0.065);
+    --accent-text: #047857;
     --glass: rgba(248, 247, 244, 0.84);
+    --hatch: rgba(24, 24, 27, 0.07);
     --glitch-blend: multiply;
+    --col-w: 780px;
 }
 
 html.dark {
-    --bg: #09090b;
-    --surface: #111113;
-    --surface-hover: #18181b;
-    --border: #27272a;
-    --border-strong: #3f3f46;
-    --text: #fafafa;
-    --text-secondary: #d4d4d8;
-    --muted: #a1a1aa;
+    --bg: #0a0a0b;
+    --surface: #121215;
+    --surface-hover: #1a1a1f;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.20);
+    --text: #ededef;
+    --text-secondary: #c4c4cc;
+    --muted: #9a9aa4;
     --accent: #10b981;
-    --accent-soft: rgba(16, 185, 129, 0.12);
-    --hatch: rgba(250, 250, 250, 0.06);
-    --glass: rgba(9, 9, 11, 0.84);
+    --accent-text: #34d399;
+    --glass: rgba(10, 10, 11, 0.82);
+    --hatch: rgba(255, 255, 255, 0.07);
     --glitch-blend: screen;
+}
+
+/* Wider column only where there is room for it (keeps the side rail on-screen on small laptops) */
+@media (min-width: 1280px) {
+    :root {
+        --col-w: 832px;
+    }
 }
 
 /* Smooth engineered theme transitions */
@@ -241,7 +249,7 @@ html.dark .project-card:hover {
 }
 
 
-/* Full-Width to Floating 780px Morphing Navbar */
+/* Full-Width to Floating (column-width) Morphing Navbar */
 .site-nav-wrap {
     position: fixed;
     top: 0;
@@ -279,7 +287,7 @@ html.dark .project-card:hover {
 }
 
 .site-nav-wrap.is-scrolled .site-nav {
-    max-width: 780px;
+    max-width: var(--col-w);
     border-color: var(--border);
     border-radius: 10px;
     box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.14);
@@ -289,7 +297,7 @@ html.dark .site-nav-wrap.is-scrolled .site-nav {
     box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
 }
 
-/* Bookend Dissolving 780px Framed Column Guides (Fade at BOTH Top 80px & Bottom 100px) */
+/* Bookend Dissolving Framed Column Guides (Fade at BOTH Top 80px & Bottom 100px) */
 .framed-column {
     position: relative;
     z-index: 10;
@@ -396,5 +404,27 @@ html.theme-transitioning *::after {
     .book-3d,
     .book-shadow {
         transition: none !important;
+    }
+}
+
+/* =====================================================================
+ * GLOBAL REDUCED-MOTION SAFETY NET
+ * (canvas/JS animations already check matchMedia themselves; this covers
+ *  every remaining CSS transition/animation: reveals, pings, rotators...)
+ * =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 }

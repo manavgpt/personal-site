@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manav Chaudhari</title>
+    <title>Manav Chaudhari — Systems &amp; Full-Stack Engineer</title>
     <!-- Primary Meta -->
     <meta name="description"
         content="Manav Chaudhari — Systems & Full-Stack Engineer. Distributed systems, AI infrastructure, and interactive web engineering." />
@@ -39,9 +39,6 @@
     <!-- Google Fonts: Inter (Swiss Technical UI/Body) & JetBrains Mono (Metadata/Indices/Tags) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet" />
     <link
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet" />
@@ -118,7 +115,6 @@
                         class="h-6 w-auto object-contain select-none dark:brightness-110 transition-[filter] duration-200" />
                 </a>
 
-                <!-- Center: Clean Section Links -->
                 <!-- Center: Clean Section Links (Desktop only; mobile uses bottom jump pill) -->
                 <nav aria-label="Primary Navigation"
                     class="hidden sm:flex items-center gap-3 sm:gap-5 text-[12.5px] sm:text-[13px] text-[var(--muted)] overflow-x-auto no-scrollbar">
@@ -132,42 +128,31 @@
                     <a href="#connect" class="hover:text-[var(--text)] transition-colors py-1 shrink-0">Contact</a>
                 </nav>
 
-
-                <!-- Right: Command Palette + Theme Toggle -->
+                <!-- Right: Theme Toggle -->
                 <div class="flex items-center gap-2 shrink-0 sm:justify-self-end">
-                    <!-- Crisp Light/Dark Toggle Button + Tooltip -->
                     <div class="relative group shrink-0">
                         <button id="themeToggleBtn" type="button" aria-label="Toggle color theme"
-                            class="w-8 h-8 rounded-lg  theme-border hover:border-[var(--border-strong)] hover:bg-[var(--surface)] flex items-center justify-center text-[var(--text)] transition-all cursor-pointer">
-                            <!-- Sun Icon (shown in Dark Mode) -->
+                            class="w-8 h-8 rounded-lg theme-border hover:border-[var(--border-strong)] hover:bg-[var(--surface)] flex items-center justify-center text-[var(--text)] transition-all cursor-pointer">
+                            <!-- Sun Icon -->
                             <svg id="sunIcon" class="theme-icon w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                class="theme-icon w-4 h-4">
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="4"></circle>
                                 <path
                                     d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
                                 </path>
                             </svg>
-                            <!-- Moon Icon (shown in Light Mode) -->
+                            <!-- Moon Icon -->
                             <svg id="moonIcon" class="theme-icon w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                class="theme-icon w-4 h-4">
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
                             </svg>
-                            <!-- Market Icon (shown in Market Mode) -->
+                            <!-- Market Icon -->
                             <svg id="marketIcon" class="theme-icon w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                class="theme-icon w-4 h-4">
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
                                 <polyline points="16 7 22 7 22 13"></polyline>
                             </svg>
                         </button>
-
-                        <!-- Hover Tooltip: Press T -->
-                        <!-- <span
-                            class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-0 top-10 whitespace-nowrap px-2 py-1 rounded-md border theme-border bg-[var(--bg)] text-[10px] font-mono text-[var(--muted)] shadow-sm">
-                            Press <kbd class="text-[var(--text)] font-medium">T</kbd>
-                        </span> -->
                     </div>
                 </div>
             </div>
@@ -178,7 +163,8 @@
     <!-- DESKTOP SCROLL-SPY RAIL (OUTSIDE RIGHT 1px VERTICAL GUIDE LINE)         -->
     <!-- ======================================================================= -->
     <aside aria-label="Section scroll progress"
-        class="hidden lg:flex fixed top-1/2 -translate-y-1/2 z-30 flex-col gap-1.5" style="left: calc(50% + 408px);">
+        class="hidden lg:flex fixed top-1/2 -translate-y-1/2 z-30 flex-col gap-1.5"
+        style="left: calc(50% + (var(--col-w) / 2) + 18px);">
         <nav id="scrollSpyRail" class="relative flex flex-col gap-1">
             <!-- Smooth Sliding Active Bar -->
             <span id="spyIndicator" aria-hidden="true" class="spy-indicator"></span>
@@ -233,6 +219,7 @@
             </a>
         </nav>
     </aside>
+
     <!-- ======================================================================= -->
     <!-- MOBILE FLOATING SECTION-JUMP PILL & POPOVER (VISIBLE < 1024px)          -->
     <!-- ======================================================================= -->
@@ -280,7 +267,7 @@
 
         <!-- Trigger Pill -->
         <button id="mobileSpyBtn" type="button" aria-expanded="false" aria-controls="mobileSpyMenu"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border theme-border shadow-lg backdrop-blur-md font-mono text-[11.5px] text-[var(--text)] cursor-pointer active:scale-95 transition-transform"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border theme-border shadow-lg backdrop-blur-md font-mono text-[12px] text-[var(--text)] cursor-pointer active:scale-95 transition-transform"
             style="background-color: var(--glass);">
             <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
             <span id="mobileSpyLabel">00 / Intro</span>
@@ -294,13 +281,12 @@
 
     <!-- ======================================================================= -->
     <!-- FULL-WIDTH OPEN ORBITAL TRAJECTORY HEADER (MIRRORING OPEN FOOTER)       -->
-    <!-- Orbit at top -> Framed Portfolio -> Starbase Launchpad at bottom        -->
     <!-- ======================================================================= -->
     <div id="orbitalHeaderBanner"
         class="relative w-full h-[175px] sm:h-[200px] mt-14 overflow-hidden select-none cursor-crosshair"
         style="background-color: var(--bg);">
         <!-- Full-Bleed HiDPI Orbital Trajectory & Satellite Flyby Canvas -->
-        <canvas id="orbitalHeaderCanvas" class="block w-full h-full"></canvas>
+        <canvas id="orbitalHeaderCanvas" class="block w-full h-full" aria-hidden="true"></canvas>
 
         <!-- Seamless Bottom 72px Fade Dissolving Orbital Sky into var(--bg) -->
         <div class="orbital-fade-overlay pointer-events-none absolute inset-x-0 bottom-0 h-[72px] z-10"
@@ -308,16 +294,14 @@
     </div>
 
     <!-- ======================================================================= -->
-    <!-- FRAMED SINGLE-COLUMN ARCHITECTURAL CONTAINER (MAX-WIDTH 780px)          -->
-    <!-- Vertical 1px guides dissolve seamlessly at BOTH top 80px & bottom 100px -->
+    <!-- FRAMED SINGLE-COLUMN ARCHITECTURAL CONTAINER (WIDTH = --col-w)            -->
     <!-- ======================================================================= -->
-    <div class="framed-column max-w-[780px] mx-auto mt-0 relative">
+    <div class="framed-column mx-auto mt-0 relative" style="max-width: var(--col-w);">
         <main>
             <!-- =================================================================== -->
-            <!-- SECTION 00: HERO / AVATAR + NAME + ABOUT + CONTACT                  -->
+            <!-- SECTION 00: HERO / AVATAR + NAME + ABOUT                            -->
             <!-- =================================================================== -->
-            <section id="hero" class="scroll-mt-20">
-                <!-- Hero Content Area -->
+            <section id="hero" class="scroll-mt-24">
                 <div class="px-5 sm:px-7 pt-6 pb-8 sm:pt-7 sm:pb-9">
                     <!-- Profile Row: 8-Way Interactive Avatar + Name + Location -->
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4">
@@ -330,7 +314,7 @@
 
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2.5 flex-wrap">
-                                    <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text)] inline-flex items-center gap-[0.32em]"
+                                    <h1 class="text-[28px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.06] text-[var(--text)] inline-flex items-center gap-[0.28em]"
                                         aria-label="Manav Chaudhari">
                                         <span class="glitch-word" data-text="Manav">Manav</span>
                                         <span class="glitch-word" data-text="Chaudhari">Chaudhari</span>
@@ -338,7 +322,7 @@
                                 </div>
 
                                 <!-- Rotating Vertical Text-Swap Subtitle (Zero Layout Shift) -->
-                                <div class="role-rotator mt-1 font-mono text-[13px] text-[var(--muted)]"
+                                <div class="role-rotator mt-1.5 font-mono text-[13px] sm:text-[13.5px] text-[var(--muted)]"
                                     aria-live="polite">
                                     <span class="role-item is-active">Full-Stack Systems Engineer</span>
                                     <span class="role-item">AI &amp; Backend Builder</span>
@@ -358,35 +342,53 @@
                                 </span>
                             </span>
                         </span>
+                    </div>
 
+                    <!-- Availability + Primary Calls To Action -->
+                    <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2.5">
+                        <span
+                            class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border theme-border font-mono text-[12px] text-[var(--muted)]">
+                            <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--accent);"
+                                aria-hidden="true"></span>
+                            Open to SWE / Systems roles
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <a href="#connect"
+                                class="inline-flex items-center px-3.5 py-2 rounded-lg text-[13px] font-medium leading-none transition-opacity hover:opacity-[0.85] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                                style="background-color: var(--text); color: var(--bg); outline-color: var(--accent);">
+                                Get in touch
+                            </a>
+                            <button type="button" data-proxy-click="resumeBtn"
+                                class="inline-flex items-center px-3.5 py-2 rounded-lg border theme-border text-[13px] font-medium leading-none text-[var(--text)] hover:bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                                style="outline-color: var(--accent);">
+                                Resume ↗
+                            </button>
+                        </div>
                     </div>
 
                     <!-- High-Density About: Strictly 3 Scannable Engineering Bullets -->
                     <div class="mt-7 pt-6 border-t theme-border">
-                        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)] mb-3.5">
+                        <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)] mb-3.5">
                             00 / About
                         </p>
                         <ul class="space-y-2.5 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
                             <li class="flex items-start gap-2.5">
                                 <span class="font-mono text-xs mt-1 select-none" style="color: var(--accent);">—</span>
                                 <span>
-                                    I architect low-latency distributed backends, developer tooling, and clean web
-                                    interfaces built for reliability at scale.
+                                    I build low-latency distributed backends and developer tooling.
                                 </span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="font-mono text-xs mt-1 select-none" style="color: var(--accent);">—</span>
                                 <span>
-                                    Focused on <span class="text-[var(--text)] font-medium">TypeScript, Go, Rust,
-                                        and Python</span>—bridging systems engineering fundamentals with modern AI
-                                    retrieval pipelines.
+                                    Main languages: <span class="text-[var(--text)] font-medium">TypeScript, Go, Rust
+                                        and Python</span>, with a focus on AI retrieval pipelines.
                                 </span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="font-mono text-xs mt-1 select-none" style="color: var(--accent);">—</span>
                                 <span>
-                                    Currently building open-source edge observability tools and exploring SWE /
-                                    Systems roles on high-craft engineering teams.
+                                    Currently building open-source edge observability tools.
                                 </span>
                             </li>
                         </ul>
@@ -400,14 +402,13 @@
             <!-- =================================================================== -->
             <!-- SECTION 01: SELECTED WORK / PROJECTS (2-COL GRID + CASE STUDY MODAL)-->
             <!-- =================================================================== -->
-            <section id="projects" class="px-5 sm:px-7 py-9 scroll-mt-20 reveal">
-                <!-- Section Header + Filter Pills -->
+            <section id="projects" class="px-5 sm:px-7 py-9 scroll-mt-24 reveal">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 mb-6">
                     <div>
-                        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                        <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
                             01 / Projects
                         </p>
-                        <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] mt-0.5">
+                        <h2 class="text-xl sm:text-[22px] font-semibold tracking-tight text-[var(--text)] mt-0.5">
                             Selected Engineering Work
                         </h2>
                     </div>
@@ -416,19 +417,19 @@
                     <div id="projectFilterBar" class="flex items-center flex-wrap gap-1.5" role="group"
                         aria-label="Filter projects">
                         <button type="button" data-project-filter="All" aria-pressed="true"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             All
                         </button>
                         <button type="button" data-project-filter="Fullstack" aria-pressed="false"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             Fullstack
                         </button>
                         <button type="button" data-project-filter="Backend" aria-pressed="false"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             Backend
                         </button>
                         <button type="button" data-project-filter="AI / Systems" aria-pressed="false"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             AI / Systems
                         </button>
                     </div>
@@ -438,33 +439,29 @@
                 <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <!-- Rendered dynamically via JS -->
                 </div>
+
                 <!-- GitHub Contribution Activity -->
                 <div id="githubActivity" class="mt-8 pt-6 border-t theme-border">
-                    <!-- <div class="flex items-center justify-between gap-2 flex-wrap mb-3.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap mb-3.5">
                         <div class="flex items-center gap-2.5">
-                            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                            <span class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
                                 GitHub Activity
                             </span>
-                            <span id="ghTotalCount" class="font-mono text-[11px] text-[var(--text)]">
+                            <span id="ghTotalCount" class="font-mono text-[12px] text-[var(--text)]">
                                 Loading…
                             </span>
                         </div>
-                        <a href="https://github.com/manavgpt" target="_blank" rel="noopener noreferrer"
-                            class="font-mono text-[11px] text-[var(--muted)] hover:text-[var(--text)] transition-colors">
-                            @manavgpt ↗
-                        </a>
-                    </div> -->
-
+                    </div>
                     <div class="p-3.5 sm:p-4 rounded-xl theme-border relative">
                         <div id="ghGraphScroll" class="overflow-x-auto pb-1">
-                            <div id="ghMonths" class="gh-months font-mono text-[9.5px] text-[var(--muted)] mb-1.5">
+                            <div id="ghMonths" class="gh-months font-mono text-[12px] text-[var(--muted)] mb-1.5">
                             </div>
                             <div id="ghGrid" class="gh-grid" role="img"
                                 aria-label="GitHub contribution graph for manavgpt"></div>
                         </div>
 
                         <div
-                            class="mt-3 flex items-center justify-between gap-2 flex-wrap font-mono text-[10px] text-[var(--muted)]">
+                            class="mt-3 flex items-center justify-between gap-2 flex-wrap font-mono text-[12px] text-[var(--muted)]">
                             <span id="ghHoverReadout"></span>
                             <div class="flex items-center gap-3">
                                 <div class="flex items-center gap-1">
@@ -492,7 +489,6 @@
                                 </span>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </section>
@@ -503,12 +499,12 @@
             <!-- =================================================================== -->
             <!-- SECTION 02: EXPERIENCE (ACCORDION LEDGER)                           -->
             <!-- =================================================================== -->
-            <section id="experience" class="px-5 sm:px-7 py-9 scroll-mt-20 reveal">
+            <section id="experience" class="px-5 sm:px-7 py-9 scroll-mt-24 reveal">
                 <div class="mb-6">
-                    <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                    <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
                         02 / Experience
                     </p>
-                    <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] mt-0.5">
+                    <h2 class="text-xl sm:text-[22px] font-semibold tracking-tight text-[var(--text)] mt-0.5">
                         Career &amp; Engineering Impact
                     </h2>
                 </div>
@@ -525,13 +521,13 @@
             <!-- =================================================================== -->
             <!-- SECTION 03: TECH STACK (FILTERABLE TABS + ICON CHIPS)               -->
             <!-- =================================================================== -->
-            <section id="stack" class="px-5 sm:px-7 py-9 scroll-mt-20 reveal">
+            <section id="stack" class="px-5 sm:px-7 py-9 scroll-mt-24 reveal">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 mb-6">
                     <div>
-                        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                        <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
                             03 / Tech Stack
                         </p>
-                        <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] mt-0.5">
+                        <h2 class="text-xl sm:text-[22px] font-semibold tracking-tight text-[var(--text)] mt-0.5">
                             Tools &amp; Technologies
                         </h2>
                     </div>
@@ -540,23 +536,23 @@
                     <div id="stackFilterBar" class="flex items-center flex-wrap gap-1.5" role="group"
                         aria-label="Filter tech stack">
                         <button type="button" data-stack-filter="All" aria-pressed="true"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             All
                         </button>
                         <button type="button" data-stack-filter="Languages" aria-pressed="false"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             Languages
                         </button>
                         <button type="button" data-stack-filter="Frontend" aria-pressed="false"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             Frontend
                         </button>
                         <button type="button" data-stack-filter="Backend" aria-pressed="false"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             Backend
                         </button>
                         <button type="button" data-stack-filter="AI & Infra" aria-pressed="false"
-                            class="pill-btn px-2.5 py-1 rounded-md text-[11.5px] font-mono cursor-pointer">
+                            class="pill-btn px-2.5 py-1 rounded-md text-[12px] font-mono cursor-pointer">
                             AI &amp; Infra
                         </button>
                     </div>
@@ -574,17 +570,17 @@
             <!-- =================================================================== -->
             <!-- SECTION 04: TECHNICAL NOTES (EDITORIAL INDEX + READER MODAL)        -->
             <!-- =================================================================== -->
-            <section id="notes" class="px-5 sm:px-7 py-9 scroll-mt-20 reveal">
+            <section id="notes" class="px-5 sm:px-7 py-9 scroll-mt-24 reveal">
                 <div class="flex items-end justify-between gap-4 mb-5">
                     <div>
-                        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                        <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
                             04 / Notes
                         </p>
-                        <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] mt-0.5">
+                        <h2 class="text-xl sm:text-[22px] font-semibold tracking-tight text-[var(--text)] mt-0.5">
                             Technical Writing &amp; Field Notes
                         </h2>
                     </div>
-                    <span class="font-mono text-[11px] text-[var(--muted)] hidden sm:inline">
+                    <span class="font-mono text-[12px] text-[var(--muted)] hidden sm:inline">
                         Click any entry to read
                     </span>
                 </div>
@@ -601,13 +597,13 @@
             <!-- =================================================================== -->
             <!-- SECTION 05: INTERACTIVE 3D BOOKSHELF (READING)                      -->
             <!-- =================================================================== -->
-            <section id="reads" class="relative px-5 sm:px-7 pt-9 pb-14 sm:py-9 scroll-mt-20 reveal">
+            <section id="reads" class="relative px-5 sm:px-7 pt-9 pb-14 sm:py-9 scroll-mt-24 reveal">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
                     <div>
-                        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                        <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
                             05 / Reading
                         </p>
-                        <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] mt-0.5">
+                        <h2 class="text-xl sm:text-[22px] font-semibold tracking-tight text-[var(--text)] mt-0.5">
                             Bookshelf &amp; Key Reads
                         </h2>
                     </div>
@@ -621,23 +617,23 @@
                 </div>
 
                 <!-- Subtle Caption Matching Reference -->
-                <p class="mt-2 text-center font-mono text-[11px] text-[var(--muted)] opacity-80">
+                <p class="mt-2 text-center font-mono text-[12px] text-[var(--muted)]">
                     Click the cover for details
                 </p>
             </section>
+
             <!-- HATCHED DIVIDER -->
             <div class="hatch-divider" aria-hidden="true"></div>
 
             <!-- =================================================================== -->
-            <!-- SECTION 06: SOCIALS & CONTACT (COMPACT 5-COLUMN CONTACT STRIP)      -->
-            <!-- Generous bottom padding keeps clean separation above Starbase       -->
+            <!-- SECTION 06: SOCIALS & CONTACT                                       -->
             <!-- =================================================================== -->
-            <section id="connect" class="px-5 sm:px-7 pt-9 pb-16 sm:pb-20 scroll-mt-20 reveal">
+            <section id="connect" class="px-5 sm:px-7 pt-9 pb-10 sm:pb-12 scroll-mt-24 reveal">
                 <div class="mb-5">
-                    <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                    <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
                         06 / Connect
                     </p>
-                    <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] mt-0.5">
+                    <h2 class="text-xl sm:text-[22px] font-semibold tracking-tight text-[var(--text)] mt-0.5">
                         Socials &amp; Contact
                     </h2>
                 </div>
@@ -646,7 +642,7 @@
                 <div class="border theme-border rounded-xl overflow-hidden">
                     <!-- Top Fused Status Bar -->
                     <div id="liveActivity"
-                        class="flex items-center gap-2 px-3.5 py-2.5 border-b theme-border bg-[var(--surface)] font-mono text-[11px] text-[var(--muted)] opacity-0 transition-opacity duration-500">
+                        class="flex items-center gap-2 px-3.5 py-2.5 border-b theme-border bg-[var(--surface)] font-mono text-[12px] text-[var(--muted)] opacity-0 transition-opacity duration-500">
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span id="activityDot" class="relative inline-flex rounded-full h-2 w-2 bg-zinc-500"></span>
                         </span>
@@ -660,7 +656,7 @@
                         <span id="discordBadge" class="hidden"><span id="discordHandle"></span></span>
                     </div>
 
-                    <!-- 6-Cell Contact Grid (outer border/radius handled by wrapper) -->
+                    <!-- 6-Cell Contact Grid -->
                     <div class="contact-strip !border-0 !rounded-none">
                         <!-- GitHub -->
                         <a href="https://github.com/manavgpt" target="_blank" rel="noopener noreferrer"
@@ -759,7 +755,7 @@
 
                 <!-- Rolling Epigraph (Part of #connect, no separate section) -->
                 <div id="quoteRotator"
-                    class="quote-rotator mt-14 sm:mt-16 max-w-[400px] mx-auto cursor-pointer select-none"
+                    class="quote-rotator mt-12 sm:mt-14 max-w-[400px] mx-auto cursor-pointer select-none"
                     aria-live="polite" title="Click for next quote">
                     <div class="quote-cylinder">
                         <figure class="quote-item is-active text-center">
@@ -767,7 +763,7 @@
                                 class="font-serif italic text-[24px] sm:text-[28px] leading-[1.3] tracking-[-0.01em] text-[var(--text)] opacity-90">
                                 “Somewhere, something incredible is waiting to be known”
                             </blockquote>
-                            <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-[var(--muted)]">
+                            <figcaption class="mt-3 font-mono text-[12px] tracking-[0.06em] text-[var(--muted)]">
                                 Carl Sagan
                             </figcaption>
                         </figure>
@@ -777,7 +773,7 @@
                                 class="font-serif italic text-[24px] sm:text-[28px] leading-[1.3] tracking-[-0.01em] text-[var(--text)] opacity-90">
                                 “The dinosaurs became extinct because they didn't have a space program”
                             </blockquote>
-                            <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-[var(--muted)]">
+                            <figcaption class="mt-3 font-mono text-[12px] tracking-[0.06em] text-[var(--muted)]">
                                 Larry Niven
                             </figcaption>
                         </figure>
@@ -787,7 +783,7 @@
                                 class="font-serif italic text-[24px] sm:text-[28px] leading-[1.3] tracking-[-0.01em] text-[var(--text)] opacity-90">
                                 “If necessity is the mother of invention, laziness is the father”
                             </blockquote>
-                            <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-[var(--muted)]">
+                            <figcaption class="mt-3 font-mono text-[12px] tracking-[0.06em] text-[var(--muted)]">
                                 Leonard Susskind
                             </figcaption>
                         </figure>
@@ -797,7 +793,7 @@
                                 class="font-serif italic text-[24px] sm:text-[28px] leading-[1.3] tracking-[-0.01em] text-[var(--text)] opacity-90">
                                 “And if you no longer go for a gap that exists, you are no longer a racing driver”
                             </blockquote>
-                            <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-[var(--muted)]">
+                            <figcaption class="mt-3 font-mono text-[12px] tracking-[0.06em] text-[var(--muted)]">
                                 Ayrton Senna
                             </figcaption>
                         </figure>
@@ -807,7 +803,7 @@
                                 class="font-serif italic text-[24px] sm:text-[28px] leading-[1.3] tracking-[-0.01em] text-[var(--text)] opacity-90">
                                 “Earth is the cradle of humanity, but one cannot live in a cradle forever”
                             </blockquote>
-                            <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-[var(--muted)]">
+                            <figcaption class="mt-3 font-mono text-[12px] tracking-[0.06em] text-[var(--muted)]">
                                 Konstantin Tsiolkovsky
                             </figcaption>
                         </figure>
@@ -817,7 +813,7 @@
                                 class="font-serif italic text-[24px] sm:text-[28px] leading-[1.3] tracking-[-0.01em] text-[var(--text)] opacity-90">
                                 “You can rest when you're dead”
                             </blockquote>
-                            <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-[var(--muted)]">
+                            <figcaption class="mt-3 font-mono text-[12px] tracking-[0.06em] text-[var(--muted)]">
                                 Max Verstappen
                             </figcaption>
                         </figure>
@@ -828,10 +824,9 @@
     </div>
 
     <!-- ======================================================================= -->
-    <!-- SECTION 06: OPEN FULL-WIDTH STARBASE LAUNCH COMPLEX FOOTER              -->
-    <!-- Clean separation below 05 / Reading, zero text/controls, ignition audio -->
+    <!-- OPEN FULL-WIDTH STARBASE LAUNCH COMPLEX FOOTER                          -->
     <!-- ======================================================================= -->
-    <footer id="footer" class="relative w-full h-[400px] sm:h-[440px] mt-0 overflow-hidden select-none scroll-mt-20"
+    <footer id="footer" class="relative w-full h-[400px] sm:h-[440px] mt-0 overflow-hidden select-none scroll-mt-24"
         style="background-color: var(--bg);">
 
         <!-- Seamless Top 110px Fade Blending Sky Out of Page Background -->
@@ -839,7 +834,7 @@
             aria-hidden="true"></div>
 
         <!-- Full-Bleed HiDPI Architectural Vector Canvas -->
-        <canvas id="starbaseFooterCanvas" class="block w-full h-full"></canvas>
+        <canvas id="starbaseFooterCanvas" class="block w-full h-full" aria-hidden="true"></canvas>
     </footer>
 
     <!-- ======================================================================= -->
@@ -852,7 +847,7 @@
             class="w-full max-w-[640px] max-h-[85vh] overflow-y-auto rounded-xl modal-panel scale-95 opacity-0">
             <!-- Modal Top Meta + Close -->
             <div class="flex items-center justify-between gap-4 pb-4 border-b theme-border">
-                <span id="modalKicker" class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                <span id="modalKicker" class="font-mono text-[12px] uppercase tracking-wider text-[var(--muted)]">
                     KICKER
                 </span>
                 <button id="modalCloseBtn" type="button" aria-label="Close modal"
@@ -872,6 +867,7 @@
             </div>
         </div>
     </div>
+
     <!-- ======================================================================= -->
     <!-- COMMAND PALETTE (⌘K / Ctrl+K)                                           -->
     <!-- ======================================================================= -->
@@ -891,7 +887,7 @@
                     placeholder="Type a command or search..."
                     class="w-full bg-transparent text-[13.5px] text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none" />
                 <kbd
-                    class="px-1.5 py-0.5 rounded border theme-border font-mono text-[10px] text-[var(--muted)] shrink-0">ESC</kbd>
+                    class="px-1.5 py-0.5 rounded border theme-border font-mono text-[12px] text-[var(--muted)] shrink-0">ESC</kbd>
             </div>
 
             <!-- Dynamic Results List -->
@@ -901,12 +897,12 @@
 
             <!-- Footer Hints -->
             <div
-                class="px-4 py-2 border-t theme-border theme-surface flex items-center justify-between font-mono text-[10px] text-[var(--muted)]">
+                class="px-4 py-2 border-t theme-border theme-surface flex items-center justify-between font-mono text-[12px] text-[var(--muted)]">
                 <span>↑↓ navigate · ↵ select</span>
-                <!-- <span>⌘K / Ctrl+K</span> -->
             </div>
         </div>
     </div>
+
     <!-- ======================================================================= -->
     <!-- SLEEK BOTTOM-RIGHT TOAST NOTIFICATION                                   -->
     <!-- ======================================================================= -->
@@ -919,6 +915,5 @@
     <!-- Modular ES Entry Point -->
     <script type="module" src="js/main.js"></script>
 </body>
-
 
 </html>
