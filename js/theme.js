@@ -1,9 +1,11 @@
-import { playThemeSwitchSound } from './audio.js';
+import { showToast } from './ui.js';
+import { playThemeSwitchSound, playMarketBellSound } from './audio.js';
 
 const htmlEl = document.documentElement;
 const themeChangeListeners = new Set();
 let userOverrodeTheme = false;
 let isThemeTransitioning = false;
+let cachedMarket = null;
 
 export function onThemeChange(callback) {
     if (typeof callback === 'function') {
@@ -22,22 +24,67 @@ function notifyThemeChange() {
     });
 }
 
-function applyThemeSwitch() {
-    userOverrodeTheme = true;
-    const isNowDark = htmlEl.classList.toggle('dark');
-    playThemeSwitchSound(isNowDark);
+async function fetchMarketStatus() {
+    if (cachedMarket && Date.now() - cachedMarket.ts < 60000) {
+        return cachedMarket.data;
+    }
+    const res = await fetch('/api/market');
+    if (!res.ok) throw new Error('Market API unavailable');
+    const data = await res.json();
+    cachedMarket = { data, ts: Date.now() };
+    return data;
+}
+
+function getCurrentMode() {
+    if (htmlEl.classList.contains('market-mode')) return 'market';
+    if (htmlEl.classList.contains('dark')) return 'dark';
+    return 'light';
+}
+
+function applyThemeClasses(mode, marketData = null, notify = true) {
+    htmlEl.classList.remove('dark', 'market-mode', 'market-up', 'market-down');
+
+    if (mode === 'light') {
+        localStorage.setItem('theme', 'light');
+        if (notify) {
+            playThemeSwitchSound(false);
+        }
+    } else if (mode === 'dark') {
+        htmlEl.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        if (notify) {
+            playThemeSwitchSound(true);
+        }
+    } else if (mode === 'market') {
+        htmlEl.classList.add('dark', 'market-mode');
+        localStorage.setItem('theme', 'market');
+
+        if (marketData) {
+            htmlEl.classList.add(marketData.isUp ? 'market-up' : 'market-down');
+            if (notify) {
+                playMarketBellSound(marketData.isUp);
+                const arrow = marketData.isUp ? '▲' : '▼';
+                const sign = marketData.changePercent >= 0 ? '+' : '';
+                showToast(`${marketData.symbol} ${arrow} ${sign}${marketData.changePercent}%`);
+            }
+        } else {
+            // Fallback for local Live Server where /api/market returns 404
+            htmlEl.classList.add('market-up');
+            if (notify) {
+                playMarketBellSound(true);
+            }
+        }
+    }
+
     notifyThemeChange();
 }
 
-export function toggleTheme(event) {
-    // Prevent overlapping GPU snapshots on rapid toggles
-    if (isThemeTransitioning) return;
-
+function runWithTransition(event, updateFn) {
     const reducedMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reducedMotion || typeof document.startViewTransition !== 'function') {
-        applyThemeSwitch();
+        updateFn();
         return;
     }
 
@@ -62,7 +109,7 @@ export function toggleTheme(event) {
     htmlEl.classList.add('theme-transitioning');
 
     const transition = document.startViewTransition(() => {
-        applyThemeSwitch();
+        updateFn();
     });
 
     transition.ready
@@ -106,10 +153,44 @@ export function toggleTheme(event) {
     });
 }
 
+export async function toggleTheme(event) {
+    if (isThemeTransitioning) return;
+    userOverrodeTheme = true;
+
+    const current = getCurrentMode();
+    const next = current === 'light' ? 'dark' : current === 'dark' ? 'market' : 'light';
+
+    let marketData = null;
+    if (next === 'market') {
+        try {
+            marketData = await fetchMarketStatus();
+        } catch {
+            marketData = null;
+        }
+    }
+
+    runWithTransition(event, () => applyThemeClasses(next, marketData, true));
+}
+
 export function initTheme() {
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', (e) => toggleTheme(e));
+    }
+
+    // Warm the NIFTY 50 cache in the background so the toggle ripple is instant
+    fetchMarketStatus().catch(() => { });
+
+    // Restore saved theme on load
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
+        userOverrodeTheme = true;
+        applyThemeClasses(saved, null, false);
+    } else if (saved === 'market') {
+        userOverrodeTheme = true;
+        fetchMarketStatus()
+            .then((data) => applyThemeClasses('market', data, false))
+            .catch(() => applyThemeClasses('market', null, false));
     }
 
     if (window.matchMedia) {

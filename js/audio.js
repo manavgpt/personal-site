@@ -514,3 +514,65 @@ export const playSnowPurr = (function () {
         }
     };
 })();
+
+export const playMarketBellSound = (function () {
+    let ctx = null;
+    let bellBuffer = null;
+    let loadPromise = null;
+
+    function getCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === 'suspended') ctx.resume().catch(() => { });
+        return ctx;
+    }
+
+    function loadSample(audioCtx) {
+        if (loadPromise) return loadPromise;
+        loadPromise = fetch('./audio/market-bell.mp3')
+            .then((r) => r.arrayBuffer())
+            .then((buf) => audioCtx.decodeAudioData(buf))
+            .then((decoded) => {
+                bellBuffer = decoded;
+            })
+            .catch(() => {
+                loadPromise = null;
+            });
+        return loadPromise;
+    }
+
+    function playBuffer(audioCtx, buffer, isUp) {
+        if (!buffer) return;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+        src.playbackRate.value = isUp ? 1.04 : 0.94;
+
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.28;
+
+        src.connect(gain).connect(audioCtx.destination);
+        src.start(0);
+    }
+
+    function preload() {
+        const audioCtx = getCtx();
+        if (audioCtx) loadSample(audioCtx);
+        window.removeEventListener('pointerdown', preload);
+        window.removeEventListener('keydown', preload);
+    }
+    window.addEventListener('pointerdown', preload, { passive: true });
+    window.addEventListener('keydown', preload, { passive: true });
+
+    return function triggerBell(isUp = true) {
+        try {
+            const audioCtx = getCtx();
+            if (!audioCtx) return;
+            if (bellBuffer) {
+                playBuffer(audioCtx, bellBuffer, isUp);
+            } else {
+                loadSample(audioCtx).then(() => playBuffer(audioCtx, bellBuffer, isUp));
+            }
+        } catch (_) { }
+    };
+})();

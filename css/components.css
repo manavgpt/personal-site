@@ -1713,3 +1713,36 @@ html.dark #modalPanel {
     justify-content: center;
     gap: 2px;
 }
+
+/* =====================================================================
+ * MARKET MODE THEMES (NIFTY 50 LIVE STATUS)
+ * =================================================================== */
+html.market-up {
+    --bg: #07140e;
+    --surface: #0b1f16;
+    --surface-hover: #102a1e;
+    --border: rgba(52, 211, 153, 0.16);
+    --border-strong: rgba(52, 211, 153, 0.34);
+    --accent: #10b981;
+    --glass: rgba(7, 20, 14, 0.82);
+}
+
+html.market-down {
+    --bg: #17080a;
+    --surface: #230d10;
+    --surface-hover: #2f1216;
+    --border: rgba(248, 113, 113, 0.16);
+    --border-strong: rgba(248, 113, 113, 0.34);
+    --accent: #ef4444;
+    --glass: rgba(23, 8, 10, 0.82);
+}
+
+/* Show market icon only when Market Mode is active */
+html.market-mode #sunIcon,
+html.market-mode #moonIcon {
+    display: none !important;
+}
+
+html.market-mode #marketIcon {
+    display: block !important;
+}
