@@ -673,7 +673,7 @@ export function initCommandPalette(openProjectModal) {
         {
             group: 'System',
             icon: ICONS.action,
-            label: 'Toggle Light / Dark Theme',
+            label: 'Toggle Light / Dark Theme / Market ',
             keywords: 'dark mode light appearance',
             kbd: 'T',
             run: () => toggleTheme(),
