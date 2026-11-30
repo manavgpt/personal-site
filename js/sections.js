@@ -47,10 +47,6 @@ export function openProjectModal(projectId) {
                 )
                 .join('')}
                     </div>
-                    <div class="flex items-center gap-4 font-mono text-xs text-[var(--text)]">
-                        <a href="#live-${p.id}" data-mock-action="Launching ${p.title} live demo" class="hover:underline underline-offset-4">Live Preview ↗</a>
-                        <a href="#repo-${p.id}" data-mock-action="Opening ${p.title} source code" class="hover:underline underline-offset-4">Source Code ↗</a>
-                    </div>
                 </div>
             </div>
         `,
@@ -116,11 +112,6 @@ export function initProjects() {
                                 `<span class="px-2 py-0.5 rounded border theme-border theme-surface font-mono text-[10.5px] text-[var(--muted)]">${tag}</span>`
                         )
                         .join('')}
-                            </div>
-
-                            <div class="flex items-center gap-3 font-mono text-[11px] text-[var(--muted)]">
-                                <a href="#preview-${project.id}" data-card-link="Previewing ${project.title}" class="hover:text-[var(--text)] transition-colors">Preview ↗</a>
-                                <a href="#code-${project.id}" data-card-link="Opening ${project.title} repository" class="hover:text-[var(--text)] transition-colors">Code ↗</a>
                             </div>
                         </div>
                     </article>

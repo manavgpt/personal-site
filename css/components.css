@@ -8,8 +8,8 @@
 }
 
 .brand-avatar {
-    width: 60px;
-    height: 60px;
+    width: 57px;
+    height: 57px;
     border-radius: 50%;
     overflow: hidden;
     background-color: transparent;
@@ -831,7 +831,10 @@ html.dark {
     grid-auto-flow: column;
     grid-auto-columns: 16px;
     gap: 3px;
-    height: 14px;
+    width: 100%;
+    min-width: max-content;
+    justify-content: space-between;
+    height: 18px;
     align-items: center;
     padding: 0 3px;
 }
@@ -842,7 +845,9 @@ html.dark {
     grid-auto-flow: column;
     grid-auto-columns: 16px;
     gap: 3px;
-    width: max-content;
+    width: 100%;
+    min-width: max-content;
+    justify-content: space-between;
     padding: 3px;
 }
 
