@@ -102,7 +102,7 @@ export function initResumeAndCopy() {
                     <div class="p-4 rounded-lg border theme-border theme-surface space-y-3 text-[13px]">
                         <div class="flex items-center justify-between flex-wrap gap-2 pb-2 border-b theme-border">
                             <span class="font-semibold text-[var(--text)]">B.Tech Computer Science (Systems Track)</span>
-                            <span class="font-mono text-[11px] text-[var(--muted)]">GPA 9.28 / 10.00</span>
+                            <span class="font-mono text-[12px] text-[var(--muted)]">GPA 9.28 / 10.00</span>
                         </div>
                         <p><strong class="text-[var(--text)]">Core Focus:</strong> Distributed Systems, Backend Architecture, AI Retrieval Pipelines, Web Performance.</p>
                         <p><strong class="text-[var(--text)]">Recent Roles:</strong> Core Systems SWE @ Boston Dynamics · Full-Stack Intern @ Databricks.</p>
@@ -117,6 +117,14 @@ export function initResumeAndCopy() {
             });
         });
     }
+
+    // Wire proxy triggers (e.g., Hero "Resume ↗" button -> #resumeBtn)
+    document.querySelectorAll('[data-proxy-click]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.dataset.proxyClick;
+            if (targetId) document.getElementById(targetId)?.click();
+        });
+    });
 
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyEmailIcon = document.getElementById('copyEmailIcon');
@@ -191,6 +199,7 @@ export function initObservers() {
     const mobileSpyChevron = document.getElementById('mobileSpyChevron');
     const mobileSpyLinks = document.querySelectorAll('.mobile-spy-link');
     const spyIndicator = document.getElementById('spyIndicator');
+    const primaryNavLinks = document.querySelectorAll('nav[aria-label="Primary Navigation"] a[href^="#"]');
 
     function moveSpyIndicator(activeLink) {
         if (!spyIndicator || !activeLink) return;
@@ -199,7 +208,6 @@ export function initObservers() {
         spyIndicator.style.transform = `translateY(${targetY}px)`;
         spyIndicator.style.opacity = '1';
     }
-
 
     const SECTION_LABELS = {
         hero: '00 / Intro',
@@ -227,10 +235,6 @@ export function initObservers() {
             setMobileMenuOpen(!isOpen);
         });
 
-        mobileSpyLinks.forEach((link) => {
-            link.addEventListener('click', () => setMobileMenuOpen(false));
-        });
-
         document.addEventListener('click', (e) => {
             if (mobileSpyWrap && !mobileSpyWrap.contains(e.target)) {
                 setMobileMenuOpen(false);
@@ -238,6 +242,7 @@ export function initObservers() {
         });
     }
 
+    // Single source of truth for side rail, top navbar, mobile pill & aria-current
     function setActiveSpy(id) {
         let activeLink = null;
 
@@ -246,10 +251,26 @@ export function initObservers() {
             const isMatch = link.dataset.spy === id;
             link.classList.toggle('is-active', isMatch);
             link.style.color = isMatch ? 'var(--text)' : 'var(--muted)';
-            if (isMatch) activeLink = link;
+            if (isMatch) {
+                link.setAttribute('aria-current', 'true');
+                activeLink = link;
+            } else {
+                link.removeAttribute('aria-current');
+            }
         });
 
-        // Glide the single emerald indicator bar to the active section
+        // Top navbar active state
+        primaryNavLinks.forEach((a) => {
+            const isMatch = a.getAttribute('href') === `#${id}`;
+            a.classList.toggle('is-nav-active', isMatch);
+            if (isMatch) {
+                a.setAttribute('aria-current', 'true');
+            } else {
+                a.removeAttribute('aria-current');
+            }
+        });
+
+        // Glide the single accent indicator bar to the active section
         if (activeLink) moveSpyIndicator(activeLink);
 
         // Mobile floating pill + active dot
@@ -260,6 +281,11 @@ export function initObservers() {
             const isMatch = link.dataset.mobileSpy === id;
             const dot = link.querySelector('.mobile-spy-dot');
             link.style.color = isMatch ? 'var(--text)' : 'var(--muted)';
+            if (isMatch) {
+                link.setAttribute('aria-current', 'true');
+            } else {
+                link.removeAttribute('aria-current');
+            }
             if (dot) {
                 dot.style.backgroundColor = isMatch ? 'var(--accent)' : 'transparent';
             }
@@ -269,13 +295,14 @@ export function initObservers() {
     if (typeof IntersectionObserver === 'function') {
         const spyObserver = new IntersectionObserver(
             (entries) => {
+                if (document.body.classList.contains('is-focused-view')) return;
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         setActiveSpy(entry.target.id);
                     }
                 });
             },
-            { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+            { rootMargin: '-22% 0px -65% 0px', threshold: 0 }
         );
 
         sections.forEach((id) => {
@@ -284,7 +311,20 @@ export function initObservers() {
         });
     }
 
+    // Ensure scrolling all the way back to the top always re-selects About/Intro
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (document.body.classList.contains('is-focused-view')) return;
+            if (window.scrollY < 40) {
+                setActiveSpy('hero');
+            }
+        },
+        { passive: true }
+    );
+
     setActiveSpy('hero');
+
     // Cursor-tracking radial border glow on project cards
     const projectsGrid = document.getElementById('projectsGrid');
     if (projectsGrid && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -296,6 +336,7 @@ export function initObservers() {
             card.style.setProperty('--my', `${e.clientY - rect.top}px`);
         });
     }
+
     // Hover-to-reveal Live IST Clock on Hero Location
     const locationClock = document.getElementById('locationClock');
     const istClockText = document.getElementById('istClockText');
@@ -347,18 +388,15 @@ export function initObservers() {
             else stopClock();
         });
     }
+
     // Hybrid Focused Section View on Navbar Click
-    const primaryNavLinks = document.querySelectorAll('nav[aria-label="Primary Navigation"] a[href^="#"]');
     const brandHomeLink = document.querySelector('a[aria-label="Manav Chaudhari Home"]');
     const mainSections = document.querySelectorAll('main > section[id]');
 
     function showAllSections(updateHash = true) {
-        setActiveSpy('hero');
         document.body.classList.remove('is-focused-view');
         mainSections.forEach((sec) => sec.classList.remove('is-focused-section'));
-        primaryNavLinks.forEach((a) => {
-            a.classList.toggle('is-nav-active', a.getAttribute('href') === '#hero');
-        });
+        setActiveSpy('hero');
         if (updateHash && location.hash) {
             history.pushState(null, '', location.pathname + location.search);
         }
@@ -381,9 +419,6 @@ export function initObservers() {
             if (isTarget) sec.classList.add('is-visible');
         });
 
-        primaryNavLinks.forEach((a) => {
-            a.classList.toggle('is-nav-active', a.getAttribute('href') === `#${id}`);
-        });
         setActiveSpy(id);
         if (updateHash) {
             history.pushState({ focused: id }, '', `#${id}`);
@@ -509,7 +544,6 @@ export function initObservers() {
     }
     toggleBlueprintRef = toggleBlueprint;
 
-
     // Deterministic 0–6, G & Esc Keyboard Shortcuts
     const KEY_SECTION_MAP = {
         '0': 'hero',
@@ -555,26 +589,14 @@ export function initObservers() {
  * 14. DYNAMIC FAVICON CONTROLLER (ROBUST DOM-REPLACEMENT SWAP)
  * ------------------------------------------------------------------- */
 export function initDynamicFavicon() {
-    let currentState = null;
-
-    function updateFavicon() {
-        const isInactive = document.hidden || !document.hasFocus();
-        const target = isInactive ? 'images/inactive.webp' : 'images/active.webp';
-        if (target === currentState) return;
-        currentState = target;
-        setFavicon(target);
-    }
-
-    document.addEventListener('visibilitychange', updateFavicon);
-    window.addEventListener('focus', updateFavicon);
-    window.addEventListener('blur', updateFavicon);
-
-    updateFavicon();
+    // DISABLED: the active/inactive favicon swap relied on images/active.webp, images/inactive.webp
+    // and a setFavicon() helper that were removed in the "replace name with initial" refactor.
+    // The static <link id="favicon"> in index.html is used instead.
 }
 
 
 /* ---------------------------------------------------------------------
- * 17. MORPHING NAVBAR SCROLL CONTROLLER (FULL-WIDTH -> FLOATING 780px)
+ * 17. MORPHING NAVBAR SCROLL CONTROLLER (FULL-WIDTH -> FLOATING)
  * ------------------------------------------------------------------- */
 export function initMorphingNavbar() {
     const navWrap = document.getElementById('siteNavWrap');
@@ -609,9 +631,6 @@ export function initMorphingNavbar() {
     updateNavState();
 }
 
-/* ---------------------------------------------------------------------
-* 18C. COMMAND PALETTE (⌘K / Ctrl+K)
-* ------------------------------------------------------------------- */
 /* ---------------------------------------------------------------------
  * 18C. COMMAND PALETTE (⌘K / Ctrl+K) — GROUPED SITE EXPLORER
  * ------------------------------------------------------------------- */
@@ -673,8 +692,8 @@ export function initCommandPalette(openProjectModal) {
         {
             group: 'System',
             icon: ICONS.action,
-            label: 'Toggle Light / Dark Theme / Market ',
-            keywords: 'dark mode light appearance',
+            label: 'Toggle Light / Dark / Market Theme',
+            keywords: 'dark mode light market appearance',
             kbd: 'T',
             run: () => toggleTheme(),
         },
@@ -721,7 +740,7 @@ export function initCommandPalette(openProjectModal) {
                 html += `<div class="cmd-group-label">${cmd.group}</div>`;
             }
             const subHtml = cmd.sub
-                ? `<span class="text-[11.5px] text-[var(--muted)] truncate hidden sm:inline">— ${cmd.sub}</span>`
+                ? `<span class="text-[12px] text-[var(--muted)] truncate hidden sm:inline">— ${cmd.sub}</span>`
                 : '';
             html += `
                 <button type="button" data-cmd-idx="${i}" role="option" aria-selected="${i === activeIdx}" class="cmd-item">
@@ -817,6 +836,7 @@ export function initCommandPalette(openProjectModal) {
         }
     });
 }
+
 export function initQuoteRotator(intervalMs = 6000) {
     const container = document.getElementById('quoteRotator');
     if (!container) return;
@@ -878,6 +898,7 @@ export function initQuoteRotator(intervalMs = 6000) {
 
     start();
 }
+
 export function initLiveActivity() {
     const DISCORD_ID = '1576614576190128258';
     const wrapper = document.getElementById('liveActivity');
@@ -932,7 +953,7 @@ export function initLiveActivity() {
 
         const status = data.discord_status || 'offline';
         const dotColor = statusColors[status] || statusColors.offline;
-        dotEl.className = `absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full ${dotColor} ring-2 ring-[var(--surface)]`;
+        dotEl.className = `relative inline-flex rounded-full h-2 w-2 ${dotColor}`;
 
         if (data.discord_user?.username && handleEl) {
             handleEl.textContent = `@${data.discord_user.username}`;
