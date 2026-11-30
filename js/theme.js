@@ -173,6 +173,9 @@ export async function toggleTheme(event) {
 }
 
 export function initTheme() {
+    // Clear any previously saved 'market' override
+    localStorage.removeItem('theme');
+
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', (e) => toggleTheme(e));
@@ -180,18 +183,6 @@ export function initTheme() {
 
     // Warm the NIFTY 50 cache in the background so the toggle ripple is instant
     fetchMarketStatus().catch(() => { });
-
-    // Restore saved theme on load
-    const saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') {
-        userOverrodeTheme = true;
-        applyThemeClasses(saved, null, false);
-    } else if (saved === 'market') {
-        userOverrodeTheme = true;
-        fetchMarketStatus()
-            .then((data) => applyThemeClasses('market', data, false))
-            .catch(() => applyThemeClasses('market', null, false));
-    }
 
     if (window.matchMedia) {
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
