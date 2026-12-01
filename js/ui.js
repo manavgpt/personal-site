@@ -548,11 +548,11 @@ export function initObservers() {
     const KEY_SECTION_MAP = {
         '0': 'hero',
         '1': 'projects',
-        '2': 'experience',
-        '3': 'stack',
-        '4': 'notes',
-        '5': 'reads',
-        '6': 'connect',
+        // '2': 'experience',
+        '2': 'stack',
+        '3': 'notes',
+        '4': 'reads',
+        '5': 'connect',
     };
 
     document.addEventListener('keydown', (e) => {
