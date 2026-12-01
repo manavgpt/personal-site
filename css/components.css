@@ -1,4 +1,4 @@
-/* 8-Way Sprite Avatar + Dizzy / Annoyed Easter Egg Pill */
+/* 8-Way Sprite Avatar */
 .avatar-wrap {
     position: relative;
     display: flex;
@@ -38,66 +38,6 @@ html:not(.dark) .brand-avatar {
     background-size: 88% !important;
     background-position: center !important;
     border-color: var(--accent);
-}
-
-.brand-avatar.is-dizzy {
-    background-image: url("../images/dizzy.webp") !important;
-    animation: avatar-dizzy 520ms ease-in-out;
-}
-
-.brand-avatar.is-annoyed {
-    background-image: url("../images/poked.webp") !important;
-    animation: avatar-shake 360ms ease-in-out;
-}
-
-@keyframes avatar-dizzy {
-    0% {
-        transform: rotate(0deg) scale(1);
-    }
-
-    20% {
-        transform: rotate(-14deg) scale(1.06);
-    }
-
-    45% {
-        transform: rotate(12deg) scale(1.04);
-    }
-
-    70% {
-        transform: rotate(-7deg) scale(1.02);
-    }
-
-    88% {
-        transform: rotate(4deg) scale(1);
-    }
-
-    100% {
-        transform: rotate(0deg) scale(1);
-    }
-}
-
-@keyframes avatar-shake {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    20% {
-        transform: translateX(-3px) rotate(-4deg);
-    }
-
-    40% {
-        transform: translateX(3px) rotate(4deg);
-    }
-
-    60% {
-        transform: translateX(-2px) rotate(-2deg);
-    }
-
-    80% {
-        transform: translateX(2px) rotate(2deg);
-    }
 }
 
 .avatar-pill {

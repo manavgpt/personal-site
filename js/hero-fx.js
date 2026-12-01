@@ -26,30 +26,12 @@ export function initRoleRotator() {
 
 
 /* ---------------------------------------------------------------------
- * 15. 8-WAY SPRITE AVATAR TRACKING + DIZZY / ANNOYED EASTER EGG
+ * 15. 8-WAY SPRITE AVATAR TRACKING
  * ------------------------------------------------------------------- */
 export function initInteractiveAvatar() {
     const avatar = document.getElementById('brandAvatar');
     const pill = document.getElementById('avatarPill');
     if (!avatar) return;
-
-    const DIZZY_LINES = [
-        'dizzy',
-        'whoa',
-        'chill',
-        'easy there',
-        'i can hear sounds',
-        'who am i??',
-    ];
-    const ANNOYED_LINES = [
-        "i'm down",
-        'stop poking',
-        'really?',
-        'bruh!',
-        'my eyes',
-        "bro, i'm literally dead",
-        'turned into a ghost',
-    ];
 
     let isReacting = false;
     let reactTimer = null;
@@ -59,48 +41,6 @@ export function initInteractiveAvatar() {
     let clickCount = 0;
     let clickResetTimer = null;
 
-    function triggerReaction(type) {
-        if (isReacting) return;
-        isReacting = true;
-        spinAccum = 0;
-        lastAngle = null;
-        clickCount = 0;
-
-        const lines = type === 'dizzy' ? DIZZY_LINES : ANNOYED_LINES;
-        const msg = lines[Math.floor(Math.random() * lines.length)];
-
-        avatar.classList.remove('is-dizzy', 'is-annoyed');
-        void avatar.offsetWidth;
-        avatar.classList.add('is-reacting', type === 'dizzy' ? 'is-dizzy' : 'is-annoyed');
-
-        if (pill) {
-            pill.textContent = msg;
-            pill.classList.add('show');
-        }
-
-        clearTimeout(reactTimer);
-        reactTimer = setTimeout(() => {
-            avatar.classList.remove('is-reacting', 'is-dizzy', 'is-annoyed');
-            if (pill) pill.classList.remove('show');
-            isReacting = false;
-        }, 2200);
-    }
-
-    avatar.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (isReacting) return;
-
-        clickCount += 1;
-        clearTimeout(clickResetTimer);
-
-        if (clickCount >= 2) {
-            triggerReaction('annoyed');
-        } else {
-            clickResetTimer = setTimeout(() => {
-                clickCount = 0;
-            }, 1100);
-        }
-    });
 
     const sheet = new Image();
     sheet.onload = () => {
@@ -167,11 +107,6 @@ export function initInteractiveAvatar() {
                     spinAccum = 0;
                     lastAngle = null;
                 }, 650);
-
-                if (spinAccum >= 900) {
-                    triggerReaction('dizzy');
-                    return;
-                }
             }
             lastAngle = angle;
         }

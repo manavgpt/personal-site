@@ -389,9 +389,6 @@ html.theme-transitioning *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    .brand-avatar.is-dizzy,
-    .brand-avatar.is-annoyed,
     .glitch-word,
     .glitch-word::before,
     .glitch-word::after {
