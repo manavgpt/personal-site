@@ -1017,7 +1017,7 @@ export function initLiveActivity() {
                 }
             }
         } else {
-            setPlainText(status === 'offline' ? 'Offline' : 'Online on Mac');
+            setPlainText(status === 'offline' ? 'Currently away from keyboard' : 'Online on Mac');
         }
 
         wrapper.classList.remove('opacity-0');
