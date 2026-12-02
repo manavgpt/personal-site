@@ -1773,15 +1773,6 @@ html.market-mode #themeToggleBtn #marketIcon {
     display: block;
 }
 
-/* =====================================================================
- * BOOKSHELF: soften photographic covers so they sit inside the site's warm,
- * illustrated palette. The tint is permanent (covers are only visible while a
- * book is open, so a hover/active "restore colour" rule would undo the fix).
- * =================================================================== */
-.book-cover img {
-    filter: saturate(0.5) sepia(0.16) contrast(1.03);
-}
-
 /* Footer breathing room: quote sits closer to the contact grid */
 #quoteRotator {
     margin-top: clamp(1.5rem, 5vh, 3rem);
