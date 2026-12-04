@@ -41,7 +41,7 @@
                const canvas = document.getElementById('globe3d');
                if (!canvas) return;
 
-               const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
+               const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
                const reducedMotion =
                    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -299,16 +299,50 @@
                    gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
                }
 
-               function loop() {
-                   if (!document.hidden) {
-                       if (!reducedMotion) {
-                           rot = (rot + 0.025) % (Math.PI * 2);
-                       }
+               let rafId = 0;
+               let onScreen = true;
+
+               function stopLoop() {
+                   if (!rafId) return;
+                   cancelAnimationFrame(rafId);
+                   rafId = 0;
+               }
+
+               function frame() {
+                   rafId = 0;
+                   if (document.hidden || !onScreen || reducedMotion) return;
+                   rot = (rot + 0.025) % (Math.PI * 2);
+                   draw();
+                   rafId = requestAnimationFrame(frame);
+               }
+
+               function startLoop() {
+                   if (rafId || document.hidden || !onScreen) return;
+                   if (reducedMotion) {
                        draw();
+                       return;
                    }
-                   requestAnimationFrame(loop);
+                   rafId = requestAnimationFrame(frame);
                }
 
                draw();
-               requestAnimationFrame(loop);
+
+               if (typeof IntersectionObserver === 'function') {
+                   const obs = new IntersectionObserver(
+                       (entries) => {
+                           onScreen = entries.some((entry) => entry.isIntersecting);
+                           if (onScreen) startLoop();
+                           else stopLoop();
+                       },
+                       { threshold: 0 }
+                   );
+                   obs.observe(canvas);
+               } else {
+                   startLoop();
+               }
+
+               document.addEventListener('visibilitychange', () => {
+                   if (document.hidden) stopLoop();
+                   else if (onScreen) startLoop();
+               });
            }

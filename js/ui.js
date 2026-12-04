@@ -1,6 +1,5 @@
 import { PROJECTS } from './data.js';
 import { toggleTheme } from './theme.js';
-import { playStarshipTakeoffAudio } from './audio.js';
 
 let toastTimeout = null;
 let focusSectionRef = null;

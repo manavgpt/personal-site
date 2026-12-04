@@ -1,5 +1,4 @@
 import { BOOKS } from './data.js';
-import { playBookSlideSound } from './audio.js';
 import { openModal } from './ui.js';
 
 export function initBookshelf() {
@@ -13,7 +12,7 @@ export function initBookshelf() {
         bookshelfRow.innerHTML = BOOKS.map((book) => {
             const isActive = book.id === activeBookId;
             const coverInner = book.coverImg
-                ? `<img src="${book.coverImg}" alt="${book.title} cover" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+                ? `<img src="${book.coverImg}" alt="${book.title} cover" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.display='none'" />`
                 : book.coverHtml;
             const ribbon = book.favorite
                 ? `<span class="book-ribbon" title="Favorite read" aria-hidden="true">
@@ -59,7 +58,9 @@ export function initBookshelf() {
         const nextId = bookId || null;
         if (nextId === activeBookId) return;
 
-        playBookSlideSound();
+        import('./audio.js')
+            .then((m) => m.playBookSlideSound())
+            .catch(() => {});
         activeBookId = nextId;
 
         bookshelfRow.querySelectorAll('.book-slot').forEach((slot) => {

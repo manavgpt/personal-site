@@ -1,5 +1,3 @@
-import { playSnowPurr } from './audio.js';
-
 const SNOW_PERCH_HTML = `
     <div id="snowCatSlot" class="shelf-cat-perch" role="button" tabindex="0"
         aria-label="Snow, white Persian cat sleeping on the bookshelf ledge. Click to hear her purr.">
@@ -42,7 +40,9 @@ export function initSnow() {
     }
 
     function petSnow() {
-        playSnowPurr();
+        import('./audio.js')
+            .then((m) => m.playSnowPurr())
+            .catch(() => {});
         spawnPurrMotes(3);
         isPurring = true;
         snowEl.classList.add('is-purring');

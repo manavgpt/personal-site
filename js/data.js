@@ -220,6 +220,8 @@ export const BOOKS = [
                     class="absolute inset-0 w-full h-full object-cover"
                     draggable="false"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                 />
 
                 <!-- Cover typography -->
@@ -380,6 +382,8 @@ export const BOOKS = [
                     class="absolute inset-0 w-full h-full object-fill"
                     draggable="false"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                 />
                 <!-- Title -->
                 <div
@@ -505,6 +509,8 @@ export const BOOKS = [
                     class="absolute inset-0 w-full h-full object-cover"
                     draggable="false"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                 />
                 <!-- Cover typography -->
                 <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">
@@ -555,6 +561,8 @@ export const BOOKS = [
                     class="absolute inset-0 w-full h-full object-cover"
                     draggable="false"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                 />
                 <!-- Cover typography -->
                 <div class="absolute inset-x-0 top-0 z-10 text-center pt-4 px-3">

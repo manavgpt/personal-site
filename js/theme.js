@@ -1,5 +1,16 @@
 import { showToast } from './ui.js';
-import { playThemeSwitchSound, playMarketBellSound } from './audio.js';
+
+function playThemeSwitchSound(isDark) {
+    import('./audio.js')
+        .then((m) => m.playThemeSwitchSound(isDark))
+        .catch(() => {});
+}
+
+function playMarketBellSound(isUp) {
+    import('./audio.js')
+        .then((m) => m.playMarketBellSound(isUp))
+        .catch(() => {});
+}
 
 const htmlEl = document.documentElement;
 const themeChangeListeners = new Set();

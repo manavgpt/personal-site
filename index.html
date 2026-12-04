@@ -28,24 +28,11 @@
         content="Distributed systems, AI infrastructure, and interactive web engineering." />
     <meta name="twitter:image" content="https://manavc.me/images/og-card.jpeg?v=4" />
 
-    <!-- Favicons & Avatar Preloads -->
+    <!-- Favicons. Preload only the hero avatar; the sprite sheet and bookshelf load later. -->
     <link id="favicon" rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2" />
-    <link rel="preload" as="image" href="images/idle.webp/?v=2" />
-    <link rel="preload" as="image" href="images/avatar-sheet.webp/?v=2" />
-    <link rel="preload" as="image" href="images/snow.webp" />
-
-    <!-- Fonts (Option 5: Architectural Neo-Grotesque — General Sans + JetBrains Mono + Instrument Serif) -->
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet" />
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preload" as="image" href="images/idle.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/general-sans-400.woff2" crossorigin />
 
     <!-- Immediate Theme Detection Script (Prevents Flash of Unstyled Theme) -->
     <script>
@@ -61,42 +48,19 @@
         })();
     </script>
 
-    <!-- Tailwind Custom Typography Config -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"General Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-                    },
-                },
-            },
-        };
-    </script>
-
-    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/tailwind.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
 </head>
 
 <body class="font-sans antialiased overflow-x-hidden selection:bg-emerald-500/20 selection:text-[var(--text)]">
-    <!-- True 6-Layer Progressive Top & Bottom Blurs -->
+    <!-- Two-layer edge blur. The mask does the falloff so the compositor only blurs twice. -->
     <div class="progressive-blur progressive-blur-top" aria-hidden="true">
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
         <div></div>
         <div></div>
     </div>
     <div class="progressive-blur progressive-blur-bottom" aria-hidden="true">
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
         <div></div>
         <div></div>
     </div>

@@ -71,7 +71,6 @@ html:not(.dark) .brand-avatar {
 .glitch-word {
     position: relative;
     display: inline-block;
-    will-change: transform, filter;
 }
 
 .glitch-word::before,
@@ -505,7 +504,6 @@ html.dark .book-shadow {
     /* Collapsed: 48px spine faces straight forward inside 52px slot */
     transform: translateX(calc(var(--spine-w) + 2px)) rotateY(90deg);
     transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
 }
 
 .book-slot[data-active="true"] .book-3d {
@@ -947,7 +945,6 @@ html.dark .gh-ship-flap {
     background-color: var(--accent);
     pointer-events: none;
     opacity: 0;
-    will-change: transform;
     transition:
         transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 180ms ease;
@@ -974,9 +971,7 @@ html.dark .gh-ship-flap {
 /* =====================================================================
  * PROGRESSIVE VIEWPORT EDGE BLURS (WEB + iOS SAFARI)
  * =================================================================== */
-/* =====================================================================
- * TRUE 6-LAYER PROGRESSIVE TOP & BOTTOM BLUR (WEB + MOBILE)
- * =================================================================== */
+/* Two masked backdrop layers. The soft layer covers the fade; the hard layer sits on the edge. */
 .progressive-blur {
     position: fixed;
     left: 0;
@@ -1009,45 +1004,17 @@ html.dark .gh-ship-flap {
 }
 
 .progressive-blur>div:nth-child(1) {
-    -webkit-backdrop-filter: blur(0.5px);
-    backdrop-filter: blur(0.5px);
-    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 0%, #000 18%, #000 36%, transparent 54%);
-    mask-image: linear-gradient(var(--blur-dir), transparent 0%, #000 18%, #000 36%, transparent 54%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 0%, #000 42%, transparent 78%);
+    mask-image: linear-gradient(var(--blur-dir), transparent 0%, #000 42%, transparent 78%);
 }
 
 .progressive-blur>div:nth-child(2) {
-    -webkit-backdrop-filter: blur(1px);
-    backdrop-filter: blur(1px);
-    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 15%, #000 33%, #000 51%, transparent 69%);
-    mask-image: linear-gradient(var(--blur-dir), transparent 15%, #000 33%, #000 51%, transparent 69%);
-}
-
-.progressive-blur>div:nth-child(3) {
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
-    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 30%, #000 48%, #000 66%, transparent 84%);
-    mask-image: linear-gradient(var(--blur-dir), transparent 30%, #000 48%, #000 66%, transparent 84%);
-}
-
-.progressive-blur>div:nth-child(4) {
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 45%, #000 63%, #000 81%, transparent 100%);
-    mask-image: linear-gradient(var(--blur-dir), transparent 45%, #000 63%, #000 81%, transparent 100%);
-}
-
-.progressive-blur>div:nth-child(5) {
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 60%, #000 78%, #000 100%);
-    mask-image: linear-gradient(var(--blur-dir), transparent 60%, #000 78%, #000 100%);
-}
-
-.progressive-blur>div:nth-child(6) {
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 76%, #000 94%, #000 100%);
-    mask-image: linear-gradient(var(--blur-dir), transparent 76%, #000 94%, #000 100%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(var(--blur-dir), transparent 48%, #000 100%);
+    mask-image: linear-gradient(var(--blur-dir), transparent 48%, #000 100%);
 }
 
 /* =====================================================================
@@ -1264,7 +1231,6 @@ nav[aria-label="Primary Navigation"] a {
         filter 240ms ease,
         opacity 240ms ease,
         color 200ms ease;
-    will-change: transform, filter, opacity;
 }
 
 nav[aria-label="Primary Navigation"] a::after {
@@ -1422,7 +1388,6 @@ body.is-blueprint .bp-hud {
     top: 0;
     left: 0;
     background-color: rgba(16, 185, 129, 0.25);
-    will-change: transform;
 }
 
 .bp-cross-x {
@@ -1441,7 +1406,6 @@ body.is-blueprint .bp-hud {
     left: 0;
     border: 1px solid var(--accent);
     background-color: rgba(16, 185, 129, 0.06);
-    will-change: transform, width, height;
     transition: width 60ms linear, height 60ms linear;
 }
 
@@ -1459,7 +1423,16 @@ body.is-blueprint .bp-hud {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+body.is-blueprint .bp-cross-x,
+body.is-blueprint .bp-cross-y,
+body.is-blueprint .bp-tag {
     will-change: transform;
+}
+
+body.is-blueprint .bp-box {
+    will-change: transform, width, height;
 }
 
 .bp-tag em {
@@ -1571,7 +1544,6 @@ html.dark .stack-pill.is-lit .stack-icon.icon-invert {
     opacity: 0;
     animation: stackBlurIn 250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     animation-delay: calc(var(--i, 0) * 40ms);
-    will-change: filter, transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {

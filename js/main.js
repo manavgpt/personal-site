@@ -19,11 +19,6 @@ import {
     initNotes,
 } from './sections.js';
 import { initRoleRotator, initInteractiveAvatar, initNameGlitch } from './hero-fx.js';
-import { initBookshelf } from './bookshelf.js';
-import { initSnow } from './snow.js';
-import { initOrbitalHeader } from './canvas/orbital-header.js';
-import { initGlobe3D } from './canvas/globe-3d.js';
-import { initStarbaseFooter } from './canvas/starbase-footer.js';
 
 const initializers = [
     initSmoothScroll,
@@ -34,17 +29,12 @@ const initializers = [
     initExperience,
     initStack,
     initNotes,
-    initBookshelf,
-    initSnow,
     initObservers,
     initDynamicFavicon,
     initInteractiveAvatar,
     initNameGlitch,
     initRoleRotator,
     initMorphingNavbar,
-    initOrbitalHeader,
-    initGlobe3D,
-    initStarbaseFooter,
     initGitHubGraph,
     initQuoteRotator,
     initLiveActivity,
@@ -58,3 +48,44 @@ initializers.forEach((fn) => {
         console.error('Portfolio module init failed:', fn.name || 'anonymous', err);
     }
 });
+
+function startModule(loader) {
+    loader().catch((err) => {
+        console.error('Portfolio module init failed:', err);
+    });
+}
+
+function whenNear(selector, loader, rootMargin = '480px') {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const run = () => startModule(loader);
+    if (typeof IntersectionObserver !== 'function') {
+        run();
+        return;
+    }
+
+    const obs = new IntersectionObserver(
+        (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            obs.disconnect();
+            run();
+        },
+        { rootMargin }
+    );
+    obs.observe(el);
+}
+
+startModule(() => import('./canvas/orbital-header.js').then((m) => m.initOrbitalHeader()));
+startModule(() => import('./canvas/globe-3d.js').then((m) => m.initGlobe3D()));
+
+whenNear('#reads', () =>
+    Promise.all([
+        import('./bookshelf.js').then((m) => m.initBookshelf()),
+        import('./snow.js').then((m) => m.initSnow()),
+    ])
+);
+
+whenNear('#footer', () =>
+    import('./canvas/starbase-footer.js').then((m) => m.initStarbaseFooter())
+);

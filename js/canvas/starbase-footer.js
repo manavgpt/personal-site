@@ -1,4 +1,3 @@
-import { playStarshipTakeoffAudio } from '../audio.js';
 import { onThemeChange } from '../theme.js';
 
 /* ---------------------------------------------------------------------
@@ -38,7 +37,11 @@ export function initStarbaseFooter() {
         const now = performance.now();
         catchStart = now;
         catchEnd = now + CATCH_DURATION;
-        if (withAudio) playStarshipTakeoffAudio(4.2);
+        if (withAudio) {
+            import('../audio.js')
+                .then((m) => m.playStarshipTakeoffAudio(4.2))
+                .catch(() => {});
+        }
     }
 
     // Subtle night-sky stars
